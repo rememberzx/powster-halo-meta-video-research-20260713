@@ -1,0 +1,1837 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Powster Halo｜Meta 竞品视频拉片报告</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+    :root {
+      --bg:#F4F3FF;
+      --ink:#102134;
+      --muted:#5b6b81;
+      --line:#d9e2eb;
+      --brand:#6B5CFF;
+      --brand2:#00A884;
+      --card:#fff;
+      --shadow:0 18px 40px rgba(13,34,66,.08);
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; color:var(--ink);
+      background:
+        linear-gradient(180deg, #f5f7fb 0%, #eef2f7 100%);
+      font-family:"Noto Sans SC", system-ui, sans-serif;
+    }
+    .wrap { max-width:1480px; margin:0 auto; padding:24px 20px 56px; }
+    .hero {
+      padding:28px; border:1px solid #d7dee8; border-radius:28px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.98) 0%, rgba(249,251,254,.98) 100%);
+      box-shadow:0 18px 34px rgba(15, 30, 52, .06);
+    }
+    .eyebrow {
+      display:inline-flex; padding:7px 12px; border-radius:999px;
+      background:#eaf1fb;
+      color:#29558c;
+      font-size:.78rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase;
+    }
+    h1 {
+      margin:14px 0 0; font-size:clamp(1.8rem, 3.2vw, 3rem); line-height:1.08; letter-spacing:-.03em;
+      font-family:"Space Grotesk","Noto Sans SC",sans-serif;
+    }
+    .sub { margin:12px 0 0; color:var(--muted); font-size:1rem; line-height:1.65; max-width:72ch; }
+    .hero-grid { display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(320px, .75fr); gap:16px; margin-top:22px; align-items:start; }
+    .panel {
+      padding:18px; border:1px solid #d7dee8; border-radius:22px; background:rgba(255,255,255,.92); box-shadow:0 10px 24px rgba(15,30,52,.04);
+    }
+    .panel h2 { margin:0 0 10px; font-size:1rem; font-family:"Space Grotesk","Noto Sans SC",sans-serif; }
+    .hero-summary { display:grid; gap:14px; }
+    .report-meta {
+      display:grid; gap:12px;
+    }
+    .metric-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .metric { padding:14px; border:1px solid #dde5ee; border-radius:16px; background:#fff; }
+    .metric strong { display:block; font-size:1.35rem; font-family:"Space Grotesk","Noto Sans SC",sans-serif; }
+    .metric span { color:var(--muted); font-size:.82rem; }
+    .meta-list { display:grid; gap:10px; margin:0; padding:0; list-style:none; }
+    .meta-list li {
+      padding:12px 13px; border:1px solid #dde5ee; border-radius:14px; background:#fbfcfe;
+      color:#29415d; line-height:1.55; font-size:.9rem;
+    }
+    .meta-list strong { display:block; margin-bottom:4px; color:#102134; font-size:.78rem; letter-spacing:.04em; text-transform:uppercase; }
+    .btn {
+      text-decoration:none; border-radius:12px; padding:10px 14px; font-weight:700; font-size:.92rem;
+      background:var(--brand); color:#fff; border:1px solid color-mix(in srgb, var(--brand) 65%, black);
+    }
+    .btn.alt { background:#fff; color:#16385f; border-color:#c0d0e2; }
+    .app-grid { display:grid; grid-template-columns:390px 1fr; gap:18px; margin-top:18px; align-items:start; }
+    .sidebar, .main { min-width:0; }
+    .sidebar { position:sticky; top:18px; align-self:start; }
+    .filters {
+      display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;
+    }
+    .filter-chip {
+      border:1px solid var(--line); background:#fff; color:#29415d; padding:7px 10px; border-radius:999px; font-size:.8rem; font-weight:700; cursor:pointer;
+    }
+    .filter-chip.is-active { background:color-mix(in srgb, var(--brand) 12%, white); border-color:color-mix(in srgb, var(--brand) 30%, var(--line)); }
+    .filter-chip:focus-visible, .tab:focus-visible, .video-card:focus-visible, .actions a:focus-visible {
+      outline:3px solid color-mix(in srgb, var(--brand) 35%, white); outline-offset:2px;
+    }
+    .video-list { display:grid; gap:12px; margin-top:14px; }
+    .video-card {
+      width:100%; text-align:left; cursor:pointer; display:grid; grid-template-columns:126px 1fr; gap:14px;
+      padding:14px; border-radius:20px; border:1px solid #d9e1eb; background:#fff; box-shadow:0 8px 20px rgba(15,30,52,.04);
+      transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .video-card:hover, .video-card.is-active { transform:translateY(-1px); border-color:color-mix(in srgb, var(--brand) 36%, var(--line)); box-shadow:0 14px 28px rgba(13,34,66,.08); }
+    .video-thumb {
+      min-height:170px; border-radius:18px; background-size:cover; background-position:center; background-color:#0f1822;
+    }
+    .video-top { display:flex; gap:10px; align-items:center; }
+    .video-index {
+      width:34px; height:34px; display:grid; place-items:center; border-radius:12px;
+      background:color-mix(in srgb, var(--brand) 12%, white); color:color-mix(in srgb, var(--brand) 84%, black); font-weight:800;
+    }
+    .video-top strong { display:block; font-size:1rem; }
+    .video-top small { color:var(--muted); }
+    .video-summary { margin:10px 0 0; color:#30465f; line-height:1.58; font-size:.92rem; }
+    .video-meta, .media-meta {
+      display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;
+    }
+    .video-meta span, .media-meta span {
+      padding:6px 10px; border-radius:999px; border:1px solid var(--line); background:#f6f9fc; color:#476079; font-size:.78rem; font-weight:600;
+    }
+    .detail-workspace {
+      display:none; padding:18px; border-radius:24px; border:1px solid #d7dee8; background:#fff; box-shadow:0 12px 28px rgba(15,30,52,.05); position:sticky; top:18px;
+    }
+    .detail-workspace.is-active { display:block; }
+    .workspace-head { display:flex; justify-content:space-between; gap:16px; margin-bottom:14px; }
+    .workspace-kicker { color:var(--muted); font-size:.8rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+    .workspace-head h3 { margin:6px 0; font-size:1.5rem; font-family:"Space Grotesk","Noto Sans SC",sans-serif; }
+    .workspace-head p { margin:0; color:#31485f; line-height:1.58; }
+    .workspace-badges { display:flex; gap:8px; flex-wrap:wrap; }
+    .badge {
+      display:inline-flex; padding:7px 10px; border-radius:999px; border:1px solid #c7d7ea; background:#f8fbff; color:#26415f; font-size:.78rem; font-weight:700;
+    }
+    .badge.alt { background:color-mix(in srgb, var(--brand2) 20%, white); }
+    .workspace-grid { display:grid; grid-template-columns:340px 1fr; gap:16px; }
+    .video-shell { border-radius:18px; overflow:hidden; background:#0d1620; }
+    video { display:block; width:100%; aspect-ratio:9/16; background:#0d1620; }
+    .video-shell-fallback { padding:12px; background:#f8fbff; }
+    .video-shell-fallback img { display:block; width:min(100%, 240px); height:auto; margin:0 auto; border-radius:14px; }
+    .video-fallback-note { margin-top:10px; color:#5b6b81; font-size:.84rem; line-height:1.5; }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .actions a {
+      text-decoration:none; border-radius:11px; border:1px solid #bfd0e5; padding:8px 11px; background:#f9fcff; color:#16385f; font-size:.82rem; font-weight:700;
+    }
+    .actions a:last-child { background:color-mix(in srgb, var(--brand2) 18%, white); }
+    .tab-bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+    .tab {
+      border:1px solid var(--line); background:#f6f9fc; color:#27405c; padding:9px 12px; border-radius:12px; font-weight:700; cursor:pointer;
+    }
+    .tab.is-active { background:color-mix(in srgb, var(--brand) 12%, white); border-color:color-mix(in srgb, var(--brand) 30%, var(--line)); color:color-mix(in srgb, var(--brand) 84%, black); }
+    .tab-panel { display:none; }
+    .tab-panel.is-active { display:block; }
+    .spotlight {
+      padding:16px; border-radius:18px; border:1px solid color-mix(in srgb, var(--brand) 22%, var(--line)); background:linear-gradient(180deg, color-mix(in srgb, var(--brand) 10%, white) 0%, white 100%);
+    }
+    .spotlight-label { display:inline-block; font-size:.76rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:color-mix(in srgb, var(--brand) 84%, black); }
+    .spotlight p { margin:8px 0 0; line-height:1.65; }
+    .detail-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; margin-top:12px; }
+    .detail-card { padding:14px; border-radius:16px; border:1px solid var(--line); background:#fff; }
+    .detail-card h4 { margin:0 0 8px; font-size:.94rem; font-family:"Space Grotesk","Noto Sans SC",sans-serif; }
+    .detail-card p, .detail-card ul { margin:0; line-height:1.6; color:#2d4258; font-size:.88rem; }
+    .detail-wide { margin-top:12px; }
+    .mini-list { padding-left:18px; }
+    .empty { color:var(--muted); }
+    .action-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+    .action-card { padding:14px; border-radius:16px; border:1px solid var(--line); background:#fbfdff; }
+    .action-label { display:block; font-size:.74rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:#4f647c; }
+    .action-card p { margin:8px 0 0; line-height:1.58; font-size:.9rem; white-space:pre-line; }
+    .brief-block { display:grid; gap:10px; margin-top:8px; }
+    .brief-section { padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .brief-section h5 { margin:0 0 6px; font-size:.82rem; font-family:"Space Grotesk","Noto Sans SC",sans-serif; }
+    .brief-section p, .brief-section ul { margin:0; color:#2d4258; line-height:1.55; font-size:.88rem; }
+    .steal { background:#fff8ef; border-color:#f0dcc0; }
+    .avoid { background:#fff4f4; border-color:#efd1d1; }
+    .recipe { background:#f3f8ff; border-color:#d8e5f8; }
+    .test { background:#f2fbf7; border-color:#d0e7da; }
+    .keyframe-strip { margin-top:10px; overflow:auto; border:1px solid var(--line); border-radius:14px; background:#fff; }
+    .keyframe-strip img { display:block; width:min(100%, 420px); min-width:0; height:auto; margin:0 auto; }
+    .transcript-full {
+      margin:0; white-space:pre-wrap; word-break:break-word; font:.84rem/1.65 ui-monospace, SFMono-Regular, Menlo, monospace;
+      background:#f8fbff; border:1px solid var(--line); border-radius:12px; padding:12px;
+    }
+    .table-wrap { overflow:auto; }
+    table { width:100%; border-collapse:collapse; font-size:.82rem; }
+    th, td { text-align:left; vertical-align:top; padding:8px 7px; border-top:1px solid #dde6f1; }
+    th { color:#50657e; font-size:.73rem; text-transform:uppercase; letter-spacing:.04em; }
+    @media (max-width: 1180px) {
+      .app-grid { grid-template-columns:1fr; }
+      .sidebar, .detail-workspace { position:static; }
+    }
+    @media (max-width: 860px) {
+      .hero-grid, .metric-grid, .workspace-grid, .detail-grid, .action-grid { grid-template-columns:1fr; }
+      .video-card { grid-template-columns:1fr; }
+      video { aspect-ratio:16/9; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">POWSTER HALO · META CREATIVE TEARDOWN</span>
+      <h1>Powster Halo｜Meta 竞品视频拉片报告</h1>
+      <p class="sub">10 条美国市场持续在投超过 14 天的视频：真实音轨、关键帧、结构拆解与可执行复刻方向</p>
+      <div class="hero-grid">
+        <section class="panel">
+          <div class="hero-summary">
+            <div>
+              <h2>执行摘要</h2>
+              <p class="sub" style="margin-top:0;">这份页面遵循“先总览、再筛选、后深拆”的数据报告阅读路径，先明确样本口径，再进入单条素材拆解。</p>
+            </div>
+            <div class="metric-grid">
+              <div class="metric"><strong>10</strong><span>精选样本</span></div>
+              <div class="metric"><strong>20+</strong><span>最低存活天数</span></div>
+              <div class="metric"><strong>6</strong><span>品牌 / 专业样本</span></div>
+              <div class="metric"><strong>4</strong><span>效果卖家样本</span></div>
+            </div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="report-meta">
+            <h2>样本口径</h2>
+            <ul class="meta-list">
+              <li><strong>分析时间</strong>2026-07-13</li>
+              <li><strong>筛选规则</strong>仅保留仍在投、与处方 / 变色 / 运动眼镜直接或邻近相关的视频，且持续在投超过 14 天。</li>
+              <li><strong>样本结构</strong>同时覆盖专业运动眼镜品牌、处方眼镜服务商与直效卖家，并标注产品相似度和品牌阶段。</li>
+              <li><strong>阅读方式</strong>左侧先按优先级筛样本，右侧依次看“为什么能打 / 怎么拍 / 怎么复刻”。</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <div class="app-grid">
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>跨视频共性</h2>
+          <ul><li>最强钩子不是裸参数，而是具体失败或身份冲突：SportRx 的普通处方镜飞落、Saolar 的骑行道路风险、Tifosi 的“别让眼镜干扰状态”都先给问题，再给产品。</li><li>变色、包覆、抓稳、防雾和处方都需要可见证明；持续只转动产品或口头报参数，会在最关键的相信环节掉链。</li><li>成熟品牌更依赖权威、技术名词与场景证明；新卖家常靠低价、万能场景和高频 CTA。Halo 应借成熟品牌的证明方式，保留直效卖家的速度。</li><li>13-17 秒短片通常每 1.5-2.5 秒刷新一个意义；45-111 秒 UGC 只有在真实问题、使用故事与新证据持续推进时才有理由成立。</li><li>Halo 的最大空位是直接证明“一体式处方运动盾镜”优于隐形眼镜、普通处方镜和夹片；多数竞品只讲变色或运动外形，很少把处方机制拍透。</li></ul>
+        </section>
+        <section class="panel" style="margin-top:18px;">
+          <h2>竞品参考集</h2>
+          <p class="sub" style="margin-top:6px;">先在这里选“值得研究的样本”，再到右侧看为什么能打、怎么拍、怎么复刻。</p>
+          <div class="filters">
+            <button class="filter-chip is-active" type="button" data-filter="all">全部</button>
+            <button class="filter-chip" type="button" data-filter="高优先级">高优先级</button>
+            <button class="filter-chip" type="button" data-filter="适合冷启动拉停滑">冷启动</button>
+            <button class="filter-chip" type="button" data-filter="适合 warm traffic 降疑虑">降疑虑</button>
+          </div>
+          <div class="video-list">
+            
+            <button class="video-card is-active" type="button"
+              data-target="sample-1432342798618151"
+              data-priority="A｜短直效结构"
+              data-hook="反常识产品断言"
+              data-fit="中相似｜机制参考">
+              <div class="video-thumb" style="background-image:url('by_ad/1432342798618151/keyframes/k01.jpg')"></div>
+              <div class="video-info">
+                <div class="video-top">
+                  <span class="video-index">01</span>
+                  <div>
+                    <strong>Dailyardpro</strong>
+                    <small>反常识产品断言</small>
+                  </div>
+                </div>
+                <p class="video-summary">17 秒把“会随光变化”翻成太阳、驾车和户外的直接收益；快，但证明仍偏口头。</p>
+                <div class="video-meta">
+                  <span>A｜短直效结构</span>
+                  <span>中相似｜机制参考</span>
+                  <span>17.115s</span>
+                </div>
+              </div>
+            </button>
+            
+            <button class="video-card" type="button"
+              data-target="sample-1470594104073504"
+              data-priority="B｜通用卖点参考"
+              data-hook="万能场景速报"
+              data-fit="中相似｜机制参考">
+              <div class="video-thumb" style="background-image:url('by_ad/1470594104073504/keyframes/k01.jpg')"></div>
+              <div class="video-info">
+                <div class="video-top">
+                  <span class="video-index">02</span>
+                  <div>
+                    <strong>Eowensive/x</strong>
+                    <small>万能场景速报</small>
+                  </div>
+                </div>
+                <p class="video-summary">用低门槛功能清单和场景覆盖完成速卖，适合作为短版信息密度参照，不适合照搬品牌感。</p>
+                <div class="video-meta">
+                  <span>B｜通用卖点参考</span>
+                  <span>中相似｜机制参考</span>
+                  <span>16.186s</span>
+                </div>
+              </div>
+            </button>
+            
+            <button class="video-card" type="button"
+              data-target="sample-1504013120894213"
+              data-priority="B｜品牌短钩子"
+              data-hook="无干扰状态承诺"
+              data-fit="中相似｜机制参考">
+              <div class="video-thumb" style="background-image:url('by_ad/1504013120894213/keyframes/k01.jpg')"></div>
+              <div class="video-info">
+                <div class="video-top">
+                  <span class="video-index">03</span>
+                  <div>
+                    <strong>Tifosi Optics</strong>
+                    <small>无干扰状态承诺</small>
+                  </div>
+                </div>
+                <p class="video-summary">极短品牌片用运动状态和低干扰承诺抢停留；适合借情绪，不足以承担处方机制教育。</p>
+                <div class="video-meta">
+                  <span>B｜品牌短钩子</span>
+                  <span>中相似｜机制参考</span>
+                  <span>13.227s</span>
+                </div>
+              </div>
+            </button>
+            
+            <button class="video-card" type="button"
+              data-target="sample-1548660463274232"
+              data-priority="A｜高相似新卖家"
+              data-hook="大牌贵 / 普通款不够"
+              data-fit="高相似｜新卖家">
+              <div class="video-thumb" style="background-image:url('by_ad/1548660463274232/keyframes/k01.jpg')"></div>
+              <div class="video-info">
+                <div class="video-top">
+                  <span class="video-index">04</span>
+                  <div>
+                    <strong>Ancienflow.NC04</strong>
+                    <small>大牌贵 / 普通款不够</small>
+                  </div>
+                </div>
+                <p class="video-summary">从“大牌太贵”切入，15 秒内完成包覆、防风和变色利益；与 Halo 的新品牌直效阶段最接近。</p>
+                <div class="video-meta">
+                  <span>A｜高相似新卖家</span>
+                  <span>高相似｜新卖家</span>
+                  <span>15.071s</span>
+                </div>
+              </div>
+            </button>
+            
+            <button class="video-card" type="button"
+              data-target="sample-1642503603867190"
+              data-priority="A｜技术教育结构"
+              data-hook="手部产品导览"
+              data-fit="中相似｜机制参考">
+              <div class="video-thumb" style="background-image:url('by_ad/1642503603867190/keyframes/k01.jpg')"></div>
+              <div class="video-info">
+                <div class="video-top">
+                  <span class="video-index">05</span>
+                  <div>
+                    <strong>Julbo Eyewear North America</strong>
+                    <small>手部产品导览</small>
+                  </div>
+                </div>
+                <p class="video-summary">手部逐件演示把技术名词翻成部件与场景收益，是 Halo 做 30 秒产品教育片的最佳结构参考之一。</p>
+                <div class="video-meta">
+                  <span>A｜技术教育结构</span>
+                  <span>中相似｜机制参考</span>
+                  <span>33.451s</span>
+                </div>
+              </div>
+            </button>
+            
+            <button class="video-card" type="button"
+              data-target="sample-1823099378664045"
+              data-priority="S｜高相似 UGC"
+              data-hook="骑行道路安全冲突"
+              data-fit="高相似｜新卖家">
+              <div class="video-thumb" style="background-image:url('by_ad/1823099378664045/keyframes/k01.jpg')"></div>
+              <div class="video-info">
+                <div class="video-top">
+                  <span class="video-index">06</span>
+                  <div>
+                    <strong>Saolar</strong>
+                    <small>骑行道路安全冲突</small>
+                  </div>
+                </div>
+                <p class="video-summary">骑行者先讲道路风险，再以真实佩戴证言堆叠轻量、变色、防雾和头盔舒适；共鸣强但产品出现偏晚。</p>
+                <div class="video-meta">
+                  <span>S｜高相似 UGC</span>
+                  <span>高相似｜新卖家</span>
+                  <span>45.07s</span>
+                </div>
+              </div>
+            </button>
+            
+            <button class="video-card" type="button"
+              data-target="sample-2220596232095338"
+              data-priority="C｜低价 UGC 反例"
+              data-hook="朋友式捡漏低价"
+              data-fit="中相似｜机制参考">
+              <div class="video-thumb" style="background-image:url('by_ad/2220596232095338/keyframes/k01.jpg')"></div>
+              <div class="video-info">
+                <div class="video-top">
+                  <span class="video-index">07</span>
+                  <div>
+                    <strong>Thegiftnorth</strong>
+                    <small>朋友式捡漏低价</small>
+                  </div>
+                </div>
+                <p class="video-summary">原生工作场景和低价口吻能拉近距离，但重复说便宜、品牌不一致与弱证明使其更适合作为反例。</p>
+                <div class="video-meta">
+                  <span>C｜低价 UGC 反例</span>
+                  <span>中相似｜机制参考</span>
+                  <span>64.046s</span>
+                </div>
+              </div>
+            </button>
+            
+            <button class="video-card" type="button"
+              data-target="sample-2395528297610659"
+              data-priority="C｜超短品牌记忆"
+              data-hook="高速运动蒙太奇"
+              data-fit="低相似｜成熟方法">
+              <div class="video-thumb" style="background-image:url('by_ad/2395528297610659/keyframes/k01.jpg')"></div>
+              <div class="video-info">
+                <div class="video-top">
+                  <span class="video-index">08</span>
+                  <div>
+                    <strong>100Percent</strong>
+                    <small>高速运动蒙太奇</small>
+                  </div>
+                </div>
+                <p class="video-summary">3 秒高速运动蒙太奇只负责品牌记忆和氛围，不承担机制、信任或转化教育。</p>
+                <div class="video-meta">
+                  <span>C｜超短品牌记忆</span>
+                  <span>低相似｜成熟方法</span>
+                  <span>3.136s</span>
+                </div>
+              </div>
+            </button>
+            
+            <button class="video-card" type="button"
+              data-target="sample-443147930590845"
+              data-priority="A｜处方/变色长证言"
+              data-hook="多运动场景亲测"
+              data-fit="低相似｜成熟方法">
+              <div class="video-thumb" style="background-image:url('by_ad/443147930590845/keyframes/k01.jpg')"></div>
+              <div class="video-info">
+                <div class="video-top">
+                  <span class="video-index">09</span>
+                  <div>
+                    <strong>Invis Sports</strong>
+                    <small>多运动场景亲测</small>
+                  </div>
+                </div>
+                <p class="video-summary">长 UGC 用多运动实测、贴合和处方插片维持可信度；适合借长证言逻辑，不宜照搬时长。</p>
+                <div class="video-meta">
+                  <span>A｜处方/变色长证言</span>
+                  <span>低相似｜成熟方法</span>
+                  <span>107.069s</span>
+                </div>
+              </div>
+            </button>
+            
+            <button class="video-card" type="button"
+              data-target="sample-983731640353381"
+              data-priority="S｜处方痛点标杆"
+              data-hook="普通处方眼镜飞落"
+              data-fit="低相似｜成熟方法">
+              <div class="video-thumb" style="background-image:url('by_ad/983731640353381/keyframes/k01.jpg')"></div>
+              <div class="video-info">
+                <div class="video-top">
+                  <span class="video-index">10</span>
+                  <div>
+                    <strong>SportRx</strong>
+                    <small>普通处方眼镜飞落</small>
+                  </div>
+                </div>
+                <p class="video-summary">用坑洼后普通处方眼镜飞落的失败演示，把“无需隐形、稳定清晰”变成可见问题—方案，是最值得优先复刻的钩子。</p>
+                <div class="video-meta">
+                  <span>S｜处方痛点标杆</span>
+                  <span>低相似｜成熟方法</span>
+                  <span>111.083s</span>
+                </div>
+              </div>
+            </button>
+            
+          </div>
+        </section>
+      </aside>
+
+      <section class="main">
+        
+            <section class="detail-workspace is-active" id="sample-1432342798618151">
+              <div class="workspace-head">
+                <div>
+                  <div class="workspace-kicker">选中视频</div>
+                  <h3>Dailyardpro</h3>
+                  <p>17 秒把“会随光变化”翻成太阳、驾车和户外的直接收益；快，但证明仍偏口头。</p>
+                </div>
+                <div class="workspace-badges">
+                  <span class="badge">A｜短直效结构</span>
+                  <span class="badge alt">中相似｜机制参考</span>
+                </div>
+              </div>
+
+              <div class="workspace-grid">
+                <div class="media-panel">
+                  <div class="video-shell"><video controls preload="metadata" poster="by_ad/1432342798618151/keyframes/k01.jpg" src="by_ad/1432342798618151/ad.mp4"></video></div>
+                  <div class="media-meta">
+                    <span>时长 17.115s</span>
+                    <span>存活 20 天</span>
+                    <span>Hook 反常识产品断言</span>
+                    <span>CTA 点击链接</span>
+                  </div>
+                  <div class="actions">
+                    <a href="https://www.facebook.com/ads/library/?id=1432342798618151" target="_blank" rel="noopener">广告库</a>
+                    <a href="by_ad/1432342798618151/ad.mp4" target="_blank" rel="noopener">视频源</a>
+                    <a href="https://dailyardpro.com/products/%E2%98%80%EF%B8%8Fuv400-photochromic-polarized-safety-glasses" target="_blank" rel="noopener">落地页</a>
+                  </div>
+                </div>
+
+                <div class="detail-panel">
+                  <div class="tab-bar">
+                    <button class="tab is-active" type="button" data-tab="why">为什么它能打</button>
+                    <button class="tab" type="button" data-tab="how">具体怎么拍的</button>
+                    <button class="tab" type="button" data-tab="remake">我们怎么复刻</button>
+                  </div>
+                  <div class="tab-shell">
+                    
+          <section class="tab-panel is-active" data-tab-panel="why">
+            <div class="spotlight">
+              <span class="spotlight-label">这条为什么值得看</span>
+              <p>17 秒把“会随光变化”翻成太阳、驾车和户外的直接收益；快，但证明仍偏口头。</p>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>Transcript Source</h4>
+                <p>本地 ad.mp4 音轨经 whisper-cli 转写；使用 transcript.json、transcript.srt 与 transcript.txt，模型为 ggml-base.bin，多语言模型显式指定 en。口播为主要脚本证据，画面仅用于时序对齐和视觉分析。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Teardown Mode</h4>
+                <p>spoken-audio-primary</p>
+              </div>
+              <div class="detail-card">
+                <h4>为什么它能打</h4>
+                <p>它把 17 秒拆成一条紧凑的认知链：首帧先让产品看起来不同，口播再解释为何不同；随后每个技术卖点都有相邻的结构特写、使用场景或效果画面承接。观众无需理解复杂光学知识，也能按“会变色—更耐用—多场景—防 UV—减眩光”的顺序形成购买理由，最后人物指向与 link below 同步，行动路径清楚。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Hook 判断</h4>
+                <p>窗口：0.000-3.000s：手持白框大面罩眼镜近距离入画，屏幕叠字为 not regular sunglasses；同期口播直接否定“普通太阳镜”。；打断方式：视觉反常产品外形 + 反常识判断 + 好奇缺口。；停留理由：夸张白框大面罩外形在首帧有辨识度，“不是普通太阳镜”又立即制造“哪里不普通”的未解问题，促使观众等待答案。；风险：开场先许诺差异，但真正可见的变色对比稍后才出现；若观众对外形无兴趣，前段仅靠口播可能在机制演示前流失。</p>
+              </div>
+              <div class="detail-card">
+                <h4>结构判断</h4>
+                <p>广告用“不是普通太阳镜”制造注意，再用随光变色解释差异，以 TR90、驾驶/工作/户外场景建立适用性，随后用变色对比、UV400 和偏光去眩光完成机制与收益证明，最后用人物指向下方链接完成行动闭环。缺口是没有价格、优惠、评价、保证或实测数据，购买理由完整但成交理由偏弱。</p>
+              </div>
+              <div class="detail-card">
+                <h4>说服机制</h4>
+                <ul class="mini-list"><li>好奇缺口：开场否定常规品类认知，却不立刻说完全部答案，驱动观众继续看变色机制。</li><li>机制解释：随光自适应、TR90、UV400、偏光四个具体概念，让产品从“造型特别”升级为“有功能依据”。</li><li>场景映射：驾驶、工作、户外口播与真人佩戴、驾车、骑行画面对齐，让观众快速代入自己的用途。</li><li>演示型证明：镜片变色对比和去眩光画面比单纯宣称更易理解，但缺少严格的并排测试或量化条件。</li></ul>
+              </div>
+              <div class="detail-card">
+                <h4>Offer 结构</h4>
+                <p>这是单 SKU 的直接产品广告，核心售卖由功能与场景完成；片中未出现价格、折扣、套装、评价、质保或配送承诺。CTA 是明确的 link below，属于直接导流式硬收口，但没有额外优惠或风险逆转推动临门一脚。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="how">
+            <div class="detail-card detail-wide"><h4>关键帧证据</h4><p>首帧主体：手持白框大面罩眼镜的产品近景。；可见证明：镜片变色对比、UV400/有害射线信息、户外去眩光表达。；视听对齐：口播每提出一个功能，画面随即切到对应结构、场景或效果；屏幕字只强化视觉信息，不替代口播证据。</p><div class="keyframe-strip"><img src="by_ad/1432342798618151/contact_sheet.jpg" alt="keyframe contact sheet" /></div><ul class="mini-list"><li>0.000-3.000s｜手持白框大面罩眼镜贴近镜头，屏幕叠字 not regular sunglasses。</li><li>3.000-6.500s｜户外真人佩戴，并切换镜腿与框体近景。</li><li>6.500-9.500s｜驾车场景与户外真人佩戴交替出现。</li><li>9.500-12.500s｜展示镜片随光线变化的对比，并出现 UV400、100% harmful rays 信息。</li><li>12.500-15.000s｜户外佩戴与去眩光效果表达。</li><li>15.000-17.115s｜骑行者指向 link below。</li></ul></div>
+            <div class="detail-card detail-wide">
+              <h4>口播事实时间轴</h4>
+              <p>音频口播清晰，事实链覆盖开场差异、变色机制、镜框材料、使用场景、防护、去眩光和 CTA。Whisper 仅输出 3 个较长分段，因此同一分段中的多个事实共享原始时码；未伪造句级精确时间。</p><div class="table-wrap"><table><thead><tr><th>时间</th><th>转写可信度</th><th>原文</th><th>口播事实摘要</th><th>证据说明</th></tr></thead><tbody><tr><td>0.000-5.280s</td><td>clear</td><td>These are not regular sunglasses. They literally adapt to the sun. You&#x27;ve built with TR-90</td><td>这不是普通太阳镜。</td><td>来自 Whisper 第一段；这里只转述口播，不把同期屏幕字当作音频证据。</td></tr><tr><td>0.000-5.280s</td><td>clear</td><td>These are not regular sunglasses. They literally adapt to the sun. You&#x27;ve built with TR-90</td><td>镜片会随阳光自适应。</td><td>来自 Whisper 第一段，同段内位于开场判断之后。</td></tr><tr><td>0.000-11.680s</td><td>clear</td><td>These are not regular sunglasses. They literally adapt to the sun. You&#x27;ve built with TR-90 impact resistant frames, perfect for driving, work, and outdoor life. V-400 protection blocks 100%</td><td>产品使用 TR90 抗冲击镜框。</td><td>TR90 短语跨越 Whisper 第一、第二段边界，事实由相邻两段合并得到。</td></tr><tr><td>5.280-11.680s</td><td>clear</td><td>impact resistant frames, perfect for driving, work, and outdoor life. V-400 protection blocks 100%</td><td>适合驾驶、工作和户外生活。</td><td>来自 Whisper 第二段。</td></tr><tr><td>5.280-17.040s</td><td>clear</td><td>impact resistant frames, perfect for driving, work, and outdoor life. V-400 protection blocks 100% of harmful rays, while polarized lenses kill glare instantly. Link below. Don&#x27;t sleep.</td><td>UV400 防护可阻挡 100% 有害射线。</td><td>该句跨越 Whisper 第二、第三段边界；原转写把 UV400 识别为 V-400，结合清晰口播与同期 UV400 画面标识校正术语。</td></tr><tr><td>11.680-17.040s</td><td>clear</td><td>of harmful rays, while polarized lenses kill glare instantly. Link below. Don&#x27;t sleep.</td><td>偏光镜片能快速消除眩光。</td><td>来自 Whisper 第三段。</td></tr><tr><td>11.680-17.040s</td><td>clear</td><td>of harmful rays, while polarized lenses kill glare instantly. Link below. Don&#x27;t sleep.</td><td>引导观众点击下方链接，并用“别错过”催促行动。</td><td>来自 Whisper 第三段结尾的 Link below 与 Don&#x27;t sleep。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-card detail-wide"><h4>完整口播原文</h4><pre class="transcript-full">These are not regular sunglasses. They literally adapt to the sun. You&#x27;ve built with TR-90
+ impact resistant frames, perfect for driving, work, and outdoor life. V-400 protection blocks 100%
+ of harmful rays, while polarized lenses kill glare instantly. Link below. Don&#x27;t sleep.</pre></div>
+            <div class="detail-card detail-wide">
+              <h4>时间轴拉片</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>功能段</th><th>内容</th><th>英文脚本（音轨优先）</th><th>为什么重要</th></tr></thead><tbody><tr><td>0.000-3.000s</td><td>钩子</td><td>口播：这不是普通太阳镜；它会随阳光自适应。｜画面：手持白框大面罩眼镜贴近镜头，屏幕叠字 not regular sunglasses。</td><td>These are not regular sunglasses. They literally adapt to the sun. You&#x27;ve built with TR-90</td><td>声音提出差异，首帧外形提供视觉证据，两者共同建立好奇缺口。</td></tr><tr><td>3.000-6.500s</td><td>机制</td><td>口播：介绍 TR90 抗冲击镜框。｜画面：户外真人佩戴，并切换镜腿与框体近景。</td><td>These are not regular sunglasses. They literally adapt to the sun. You&#x27;ve built with TR-90 impact resistant frames, perfect for driving, work, and outdoor life. V-400 protection blocks 100%</td><td>从“特别”过渡到具体材料理由，特写让抽象材质卖点落到产品结构。</td></tr><tr><td>6.500-9.500s</td><td>use-case</td><td>口播：适合驾驶、工作和户外生活。｜画面：驾车场景与户外真人佩戴交替出现。</td><td>impact resistant frames, perfect for driving, work, and outdoor life. V-400 protection blocks 100%</td><td>把功能翻译成高频使用情境，扩大潜在人群并降低理解成本。</td></tr><tr><td>9.500-12.500s</td><td>演示</td><td>口播：开始说明 UV400 防护可阻挡有害射线。｜画面：展示镜片随光线变化的对比，并出现 UV400、100% harmful rays 信息。</td><td>impact resistant frames, perfect for driving, work, and outdoor life. V-400 protection blocks 100% of harmful rays, while polarized lenses kill glare instantly. Link below. Don&#x27;t sleep.</td><td>变色对比承担机制演示，UV400 信息承担理性证明，补足开场的差异承诺。</td></tr><tr><td>12.500-15.000s</td><td>benefit-proof</td><td>口播：偏光镜片能快速消除眩光。｜画面：户外佩戴与去眩光效果表达。</td><td>of harmful rays, while polarized lenses kill glare instantly. Link below. Don&#x27;t sleep.</td><td>把技术名词转成可感知收益，直接关联驾驶和强光户外的痛点。</td></tr><tr><td>15.000-17.115s</td><td>行动</td><td>口播：点击下方链接，别错过。｜画面：骑行者指向 link below。</td><td>of harmful rays, while polarized lenses kill glare instantly. Link below. Don&#x27;t sleep.</td><td>人物手势、屏幕方向和口播 CTA 同步，明确下一步动作并快速收尾。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>视觉工程</h4>
+                <p>首帧主体：手持白框大面罩眼镜的产品近景。；镜头模式：手持产品钩子 → 户外真人佩戴 → 镜腿/框体特写 → 驾车 → 镜片变色对比 → 户外去眩光 → 骑行 CTA。；刷新节奏：约每 2-3 秒改变一次场景或画面功能，17 秒内持续从外形、结构、场景、机制切换到 CTA。；景别组合：产品近景、结构特写、真人中近景、驾驶与骑行生活方式镜头混用。；文字密度：中等；关键节点使用 not regular sunglasses、UV400、100% harmful rays、link below 等短叠字。；动作线索：手持展示、佩戴动作、驾车移动、镜片状态变化、结尾人物指向。；可见证明：镜片变色对比、UV400/有害射线信息、户外去眩光表达。；视听对齐：口播每提出一个功能，画面随即切到对应结构、场景或效果；屏幕字只强化视觉信息，不替代口播证据。</p>
+              </div>
+              <div class="detail-card">
+                <h4>留存假设</h4>
+                <p>前 3 秒依靠夸张外形和“不是普通太阳镜”获得停留；中段 TR90 术语若没有更强抗冲击实测，可能成为首个流失点。镜片变色对比与去眩光表达最可能重新拉高注意，结尾指向动作则有助于完成 CTA，但缺少优惠会限制点击意愿。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="remake">
+            <div class="action-grid">
+              <div class="action-card steal">
+                <span class="action-label">值得借</span>
+                <p>复用“反常识一句话开场 + 立即展示产品 + 每个功能都配一个对应画面”的高密度结构，尤其保留变色/去眩光这种一眼可懂的可视化证明。</p>
+              </div>
+              <div class="action-card avoid">
+                <span class="action-label">不要照抄</span>
+                <p>不要只口播 TR90、UV400 等术语而缺少可验证演示，也不要在没有价格、优惠或信任证据时照搬过强催促语，否则容易显得像泛化带货。</p>
+              </div>
+              <div class="action-card recipe">
+                <span class="action-label">给视频制作的需求单</span>
+                <div class="brief-block"><div class="brief-section"><h5>拍摄目标</h5><p>让冷流量在 3 秒内理解产品不是普通太阳镜，并在 15 秒内看见至少两项可验证功能证据，最终产生点击商品页的动机。</p></div><div class="brief-section"><h5>脚本要求</h5><ul class="mini-list"><li>0-3 秒用一句反常识钩子，直接点明它不是普通太阳镜，并马上承诺随光变化的核心差异。</li><li>用一句消费者能懂的话解释光致变色，不堆叠术语。</li><li>说明镜框耐用卖点时必须配真实弯折或抗冲击测试，避免只报 TR90 材质名。</li><li>用驾驶、工作、骑行/户外三个短场景说明适用范围，每个场景只说一个直接收益。</li><li>用 UV400 与偏光去眩光完成防护证明；如使用 100% 等绝对表述，发布前准备可核验依据。</li><li>结尾给出单一 CTA，并补充一个真实成交理由，如明确优惠、保证或配送利益；没有依据时不虚构。</li></ul></div><div class="brief-section"><h5>分镜要求</h5><ul class="mini-list"><li>镜头 1（0-2 秒）：手持产品贴近镜头，镜片占据画面主体，创作者说反常识钩子。</li><li>镜头 2（2-4 秒）：同一机位展示镜片在室内/阳光下的状态变化，使用清楚的前后对比。</li><li>镜头 3（4-6 秒）：拍镜腿和框体特写，并加入一次真实弯折或轻度抗冲击演示。</li><li>镜头 4（6-9 秒）：连续切换驾车、工作、户外佩戴，每个场景保留 0.8-1.2 秒。</li><li>镜头 5（9-12 秒）：拍摄同一高眩光场景的镜片前/后或并排对比，叠加 UV400 与偏光信息。</li><li>镜头 6（12-15 秒）：真人户外佩戴中近景，展示视野舒适或不眯眼的结果感。</li><li>镜头 7（15-18 秒）：创作者或骑行者指向 CTA 安全区，同时显示真实优惠/保证；若没有促销，只显示点击查看详情。</li></ul></div><div class="brief-section"><h5>素材要求</h5><ul class="mini-list"><li>白框成品至少 2 副，以及可用于弯折/轻度冲击演示的测试样品。</li><li>室内与直射阳光下同角度、同曝光的镜片变色素材。</li><li>驾驶、工作、骑行或强光户外三类真人佩戴素材，需确认拍摄安全与授权。</li><li>高眩光场景的偏光前后或并排对比素材。</li><li>可核验的 UV400、偏光、TR90 产品规格或检测依据。</li><li>实际价格、优惠、保证、配送信息与最终落地页 CTA 文案。</li></ul></div><div class="brief-section"><h5>剪辑要求</h5><ul class="mini-list"><li>成片 15-18 秒，优先 9:16；前 3 秒至少出现产品近景、差异钩子和核心承诺。</li><li>平均每 1.5-2.5 秒完成一次有意义的画面刷新，功能变化处用硬切，不使用拖慢理解的复杂转场。</li><li>全程添加逐句英文字幕；功能关键词可高亮，但单屏主信息不超过两行。</li><li>屏幕文字、字幕和 CTA 避开 Meta 顶部、底部及右侧交互遮挡区，并保证移动端可读。</li><li>技术卖点出现时必须同步对应实拍证据；屏幕字不得伪装成口播或替代真实演示。</li><li>结尾 CTA 保留至少 1.5 秒，手势方向与按钮/链接位置一致。</li></ul></div></div>
+              </div>
+              <div class="action-card test">
+                <span class="action-label">下一步测试</span>
+                <p>首轮只测试开场证明前置：A 版沿用“不是普通太阳镜”的手持外形钩子，B 版在 0-2 秒直接上室内/阳光镜片变色并排对比；其余口播、镜头顺序和 CTA 保持一致，比较 3 秒留存与落地页点击率。</p>
+              </div>
+            </div>
+          </section>
+        
+                  </div>
+                </div>
+              </div>
+            </section>
+            
+            <section class="detail-workspace" id="sample-1470594104073504">
+              <div class="workspace-head">
+                <div>
+                  <div class="workspace-kicker">选中视频</div>
+                  <h3>Eowensive/x</h3>
+                  <p>用低门槛功能清单和场景覆盖完成速卖，适合作为短版信息密度参照，不适合照搬品牌感。</p>
+                </div>
+                <div class="workspace-badges">
+                  <span class="badge">B｜通用卖点参考</span>
+                  <span class="badge alt">中相似｜机制参考</span>
+                </div>
+              </div>
+
+              <div class="workspace-grid">
+                <div class="media-panel">
+                  <div class="video-shell"><video controls preload="metadata" poster="by_ad/1470594104073504/keyframes/k01.jpg" src="by_ad/1470594104073504/ad.mp4"></video></div>
+                  <div class="media-meta">
+                    <span>时长 16.186s</span>
+                    <span>存活 57 天</span>
+                    <span>Hook 万能场景速报</span>
+                    <span>CTA 免费配送 / 下单</span>
+                  </div>
+                  <div class="actions">
+                    <a href="https://www.facebook.com/ads/library/?id=1470594104073504" target="_blank" rel="noopener">广告库</a>
+                    <a href="by_ad/1470594104073504/ad.mp4" target="_blank" rel="noopener">视频源</a>
+                    <a href="https://www.eowensive.com/products/uv400-photochromic-polarized-safety-glasses" target="_blank" rel="noopener">落地页</a>
+                  </div>
+                </div>
+
+                <div class="detail-panel">
+                  <div class="tab-bar">
+                    <button class="tab is-active" type="button" data-tab="why">为什么它能打</button>
+                    <button class="tab" type="button" data-tab="how">具体怎么拍的</button>
+                    <button class="tab" type="button" data-tab="remake">我们怎么复刻</button>
+                  </div>
+                  <div class="tab-shell">
+                    
+          <section class="tab-panel is-active" data-tab-panel="why">
+            <div class="spotlight">
+              <span class="spotlight-label">这条为什么值得看</span>
+              <p>用低门槛功能清单和场景覆盖完成速卖，适合作为短版信息密度参照，不适合照搬品牌感。</p>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>Transcript Source</h4>
+                <p>广告目录内 ad.mp4 的真实音轨；由本地 Whisper ggml-base 多语言模型按 en 转录，依据 transcript.txt、transcript.srt 与 transcript.json 交叉核对。未使用广告正文或包装文字补写口播。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Teardown Mode</h4>
+                <p>spoken-audio-primary</p>
+              </div>
+              <div class="detail-card">
+                <h4>为什么它能打</h4>
+                <p>先让观众看到夸张轮廓的实物，再由口播命名功能，品类与差异点建立得很快。；变色卖点出现时，画面同步完成透明到深色的状态切换，口播负责解释、画面负责让机制变得可见。；用途清单与户外、车内佩戴相接，使功能不只停留在参数层，也进入具体生活情境。；成交段把限时免运、包装实物、点击指令和向下箭头叠在同一节拍里，行动理由与行动路径同时出现。；16 秒内完成产品—机制—用途—报价—CTA 的闭环，适合低认知成本、外观可演示的单品；其弱点是性能证明仍偏薄。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Hook 判断</h4>
+                <p>窗口：0.00-3.00；打断方式：产品特写 + 好奇式招呼 + 户外实拍；停留理由：首帧把整副深色运动眼镜贴近镜头，镜面、粗框轮廓与移动的户外背景同时占据画面；口播又立刻提示观众注意，能在很短时间内完成品类识别并制造“它有什么不同”的好奇。；风险：前 3 秒只展示成品外观，尚未把变色过程或偏光效果做成可验证的对比；若观众对运动眼镜本身无兴趣，可能在核心机制出现前离开。</p>
+              </div>
+              <div class="detail-card">
+                <h4>结构判断</h4>
+                <p>广告按“产品贴脸打断注意—透明到深色解释机制—UV 防护利益主张—户外与驾驶场景扩展—限时免运降低行动阻力—产品近景加向下箭头收口”的顺序推进。它能快速完成理解与行动，但信任环节主要依靠真人佩戴和外观演示，缺少偏光对比、UV 检测或用户评价等独立证据。</p>
+              </div>
+              <div class="detail-card">
+                <h4>说服机制</h4>
+                <ul class="mini-list"><li>机制：即时机制演示；证据：口播点名可变色与偏光时，画面从近乎透明镜片过渡到深色佩戴状态。；作用：把抽象功能变成一眼可读的状态变化，承担主要的理解与记忆任务。</li><li>机制：多场景自我匹配；证据：口播快速覆盖钓鱼、高尔夫、骑行、驾驶与运动，画面至少给出户外佩戴和车内使用。；作用：让不同活动人群都能找到使用理由，在极短片长内扩大需求面。</li><li>机制：低摩擦成交；证据：结尾用限时、免运费和直接点击指令，并以红色向下箭头指向链接区域。；作用：同时提供现在行动的理由与明确路径，减少观众寻找入口的成本。</li><li>机制：真人佩戴式可信度；证据：同一创作者在室内、户外和车内持续佩戴，且展示镜片覆盖与产品包装。；作用：建立基本的实物存在感和使用连贯性，但不足以验证 UV 阻隔或偏光性能。</li></ul>
+              </div>
+              <div class="detail-card">
+                <h4>Offer 结构</h4>
+                <p>这是单 SKU 直购型广告。结尾只用“限时”和“免运费”制造紧迫感与低摩擦，没有展示具体价格、折扣幅度、截止时间、保证、评价或配送门槛；CTA 是明确的点击购买硬收口，产品盒与向下箭头承担从内容到链接的视觉桥接。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="how">
+            <div class="detail-card detail-wide"><h4>关键帧证据</h4><p>首帧主体：户外环境中由手举到镜头前的深色一体式运动眼镜。；可见证明：可见的透明到深色状态变化、真人在室内与户外佩戴、驾驶场景及实物包装；没有独立 UV 仪器、偏光对照或前后视野对比。；视听对齐：核心属性口播与透明到深色演示高度对齐；用途口播与户外、驾驶画面部分对齐；UV 百分比主张只有外观联想，没有直接视觉验证；CTA 与向下箭头完全对齐。</p><div class="keyframe-strip"><img src="by_ad/1470594104073504/contact_sheet.jpg" alt="keyframe contact sheet" /></div><ul class="mini-list"><li>0.00-2.80｜户外手持超近景，深色一体式镜片几乎填满竖屏，背景景物因手持动作产生位移。</li><li>2.80-5.60｜切到室内中景，创作者先把近乎透明的镜片举到脸前，再戴上并过渡到深色镜片状态。</li><li>5.60-7.80｜创作者戴着深色镜片正面展示贴合度与覆盖面积，双手整理镜腿后保持稳定正视。</li><li>7.80-11.68｜从室内切到户外甲板自拍视频，随后在约 11.23 秒切入车内系安全带的佩戴画面。</li><li>11.68-14.97｜车内镜头后切回室内，创作者正面举起产品盒；红色向下箭头作为屏幕图形出现，指向画面下方。</li><li>14.97-16.19｜回到户外产品近景，手持深色镜片贴近镜头，红色向下箭头继续指向链接方向。</li></ul></div>
+            <div class="detail-card detail-wide">
+              <h4>口播事实时间轴</h4>
+              <p>口播覆盖完整，语义连贯，适合作为主证据。SRT 只有两个长片段，因此 0.00-11.68 秒内的细分节点是按已转录语序和正常语速做的近似对齐，不代表逐词强制对齐。</p><div class="table-wrap"><table><thead><tr><th>时间</th><th>转写可信度</th><th>原文</th><th>口播事实摘要</th><th>证据说明</th></tr></thead><tbody><tr><td>0.00-1.45</td><td>clear</td><td>Yo, check this out. These are the photochromatic polarized sunglasses. They block 100% of the harmful UV rays. Perfect for fishing, golf, cycling, driving and sports.</td><td>用一句口语化招呼让观众立刻看产品。</td><td>事实来自首个 Whisper 片段；该细分时间按同一片段内的语序与语速估算。</td></tr><tr><td>1.45-4.55</td><td>clear</td><td>Yo, check this out. These are the photochromatic polarized sunglasses. They block 100% of the harmful UV rays. Perfect for fishing, golf, cycling, driving and sports.</td><td>介绍这是一副可随光变色、带偏光属性的太阳镜。</td><td>产品身份在 0.00-11.68 的音频转录中明确出现。</td></tr><tr><td>4.55-7.35</td><td>clear</td><td>Yo, check this out. These are the photochromatic polarized sunglasses. They block 100% of the harmful UV rays. Perfect for fishing, golf, cycling, driving and sports.</td><td>宣称镜片可阻隔全部有害紫外线。</td><td>这是口播中的营销主张；视频没有展示独立 UV 测试，不能视为已验证证明。</td></tr><tr><td>7.35-11.68</td><td>clear</td><td>Yo, check this out. These are the photochromatic polarized sunglasses. They block 100% of the harmful UV rays. Perfect for fishing, golf, cycling, driving and sports.</td><td>列举钓鱼、高尔夫、骑行、驾驶及运动等适用场景。</td><td>场景清单来自首个 Whisper 片段，结束点沿用 SRT 的 11.68 秒。</td></tr><tr><td>11.68-13.75</td><td>clear</td><td>Limited time offer, free shipping. Click the link in the description below to get yours.</td><td>给出限时与免运费的成交理由。</td><td>来自第二个 Whisper 片段；视频未交代价格、截止时间或门槛。</td></tr><tr><td>13.75-16.19</td><td>clear</td><td>Limited time offer, free shipping. Click the link in the description below to get yours.</td><td>要求点击描述中的链接完成购买。</td><td>来自第二个 Whisper 片段；原 SRT 尾点 16.56 秒超出视频实际 16.186 秒，因此按实际片长收口。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-card detail-wide"><h4>完整口播原文</h4><pre class="transcript-full">Yo, check this out. These are the photochromatic polarized sunglasses. They block 100% of the harmful UV rays. Perfect for fishing, golf, cycling, driving and sports.
+ Limited time offer, free shipping. Click the link in the description below to get yours.</pre></div>
+            <div class="detail-card detail-wide">
+              <h4>时间轴拉片</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>功能段</th><th>内容</th><th>英文脚本（音轨优先）</th><th>为什么重要</th></tr></thead><tbody><tr><td>0.00-2.80</td><td>钩子</td><td>口播：先以口语招呼吸引注意，并开始点明这副眼镜的品类。｜画面：户外手持超近景，深色一体式镜片几乎填满竖屏，背景景物因手持动作产生位移。</td><td>Yo, check this out. These are the photochromatic polarized sunglasses. They block 100% of the harmful UV rays. Perfect for fishing, golf, cycling, driving and sports.</td><td>用大面积产品轮廓和真实户外光线快速建立品类认知，口播与首帧共同开出好奇缺口。</td></tr><tr><td>2.80-5.60</td><td>mechanism_demo</td><td>口播：明确说出可变色与偏光两个核心属性。｜画面：切到室内中景，创作者先把近乎透明的镜片举到脸前，再戴上并过渡到深色镜片状态。</td><td>Yo, check this out. These are the photochromatic polarized sunglasses. They block 100% of the harmful UV rays. Perfect for fishing, golf, cycling, driving and sports.</td><td>画面用“透明到深色”的可见变化承接变色卖点，比单纯罗列功能更容易让观众理解机制。</td></tr><tr><td>5.60-7.80</td><td>benefit_claim</td><td>口播：提出阻隔有害紫外线的防护主张。｜画面：创作者戴着深色镜片正面展示贴合度与覆盖面积，双手整理镜腿后保持稳定正视。</td><td>Yo, check this out. These are the photochromatic polarized sunglasses. They block 100% of the harmful UV rays. Perfect for fishing, golf, cycling, driving and sports.</td><td>大覆盖镜面在视觉上强化“防护”印象，但这只是外观支持，并不能证明口播中的 UV 百分比。</td></tr><tr><td>7.80-11.68</td><td>use_case_expansion</td><td>口播：连续列举钓鱼、高尔夫、骑行、驾驶和运动用途。｜画面：从室内切到户外甲板自拍视频，随后在约 11.23 秒切入车内系安全带的佩戴画面。</td><td>Yo, check this out. These are the photochromatic polarized sunglasses. They block 100% of the harmful UV rays. Perfect for fishing, golf, cycling, driving and sports.</td><td>室外佩戴和车内驾驶至少把场景清单中的户外与驾驶两类用途落到真人使用，扩大潜在受众的自我代入。</td></tr><tr><td>11.68-14.97</td><td>offer</td><td>口播：抛出限时与免运费，并开始引导点击。｜画面：车内镜头后切回室内，创作者正面举起产品盒；红色向下箭头作为屏幕图形出现，指向画面下方。</td><td>Limited time offer, free shipping. Click the link in the description below to get yours.</td><td>包装让商品从佩戴体验回到可购买实体，向下箭头把注意力从产品自然导向平台链接区；箭头是屏幕图形，不是口播内容。</td></tr><tr><td>14.97-16.19</td><td>行动</td><td>口播：明确要求点击描述链接购买。｜画面：回到户外产品近景，手持深色镜片贴近镜头，红色向下箭头继续指向链接方向。</td><td>Limited time offer, free shipping. Click the link in the description below to get yours.</td><td>以与首帧呼应的产品英雄镜头收尾，同时让口播动作指令和视觉方向提示重合，降低下一步理解成本。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>视觉工程</h4>
+                <p>首帧主体：户外环境中由手举到镜头前的深色一体式运动眼镜。；镜头模式：产品超近景、室内正面演示、户外手持 UGC、车内场景、包装展示与产品回环收尾。；刷新节奏：约每 2-3 秒发生一次有意义的主体或环境变化；7.80 秒后在户外、车内、包装与产品近景之间加速换景。；景别组合：产品超近景负责打断注意，中近景真人负责佩戴解释，车内中近景负责使用情境，包装正面镜头负责成交过渡。；文字密度：低；主要在结尾使用红色向下箭头，包装自身字样仅作为画面元素，不作为口播证据。；动作线索：手持产品轻晃、举镜片、戴镜、调整镜腿、户外自拍视频、车内佩戴、举包装和箭头指向。；可见证明：可见的透明到深色状态变化、真人在室内与户外佩戴、驾驶场景及实物包装；没有独立 UV 仪器、偏光对照或前后视野对比。；视听对齐：核心属性口播与透明到深色演示高度对齐；用途口播与户外、驾驶画面部分对齐；UV 百分比主张只有外观联想，没有直接视觉验证；CTA 与向下箭头完全对齐。</p>
+              </div>
+              <div class="detail-card">
+                <h4>留存假设</h4>
+                <p>首秒产品贴脸和口语招呼有机会抓住运动眼镜兴趣人群，3-6 秒的透明到深色变化最可能承担中段留存。7-11 秒的多用途列举信息密度高，但钓鱼、高尔夫和骑行没有逐一画面兑现，可能造成听觉堆叠。结尾换景加速、包装和箭头能维持行动清晰度，但没有价格或性能证据，可能限制强意向之外的转化。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="remake">
+            <div class="action-grid">
+              <div class="action-card steal">
+                <span class="action-label">值得借</span>
+                <p>保留“口播点名机制时，画面同步展示状态变化”的一对一对齐，并让首尾都用同一产品英雄近景形成记忆回环。</p>
+              </div>
+              <div class="action-card avoid">
+                <span class="action-label">不要照抄</span>
+                <p>不要沿用未经测试画面支撑的绝对 UV 百分比，也不要只用口播堆叠多个运动场景；每个核心性能至少配一个可见对照或合规证据。</p>
+              </div>
+              <div class="action-card recipe">
+                <span class="action-label">给视频制作的需求单</span>
+                <div class="brief-block"><div class="brief-section"><h5>拍摄目标</h5><p>在保留原片短、直观、易执行的基础上，把“看见变色”升级为“看见变色并相信防护/偏光价值”，提高冷流量的理解率与购买可信度。</p></div><div class="brief-section"><h5>脚本要求</h5><ul class="mini-list"><li>0-2 秒先说目标场景痛点或结果，例如进出室内外不想反复换眼镜，同时把产品举到镜头前。</li><li>2-5 秒只解释一个核心机制：镜片随光线变化，并让台词与透明/深色对比同时发生。</li><li>5-8 秒加入一项能被画面验证的证据；若提 UV 数值，必须使用品牌可提供的合规检测依据，口径不得超出证据。</li><li>8-11 秒选择两个最高优先级场景，用结果表达价值，不要在一句话里堆五类活动。</li><li>11-14 秒报出真实可核验的价格或优惠、免运条件及必要的信任信息。</li><li>14-18 秒给出单一点击动作指令，并以产品名或核心结果做一句收口。</li></ul></div><div class="brief-section"><h5>分镜要求</h5><ul class="mini-list"><li>镜头 1（0-2 秒）：户外竖屏超近景，手把整副眼镜推到镜头前，背景保留明暗变化。</li><li>镜头 2（2-4 秒）：锁定机位的室内中景，创作者手持近乎透明镜片，正面无遮挡展示。</li><li>镜头 3（4-6 秒）：用同构图匹配剪辑到深色镜片状态，创作者完成戴镜动作，避免用无法复现的特效伪造性能。</li><li>镜头 4（6-8 秒）：拍可合规展示的偏光对照、检测报告局部或真实视野对比，画面必须能支持对应台词。</li><li>镜头 5（8-11 秒）：户外运动场景一条、车内静止安全拍摄场景一条，各给 1-1.5 秒，禁止边驾驶边手持拍摄。</li><li>镜头 6（11-14 秒）：创作者正面举包装，叠加可核验的价格/优惠与免运条件。</li><li>镜头 7（14-18 秒）：回到首帧产品超近景，加入安全区内的向下箭头和单一 CTA。</li></ul></div><div class="brief-section"><h5>素材要求</h5><ul class="mini-list"><li>同一款眼镜至少两副或可稳定呈现透明、深色两种状态的样品</li><li>产品包装正反面高清实拍</li><li>品牌已审核的 UV/偏光检测材料及允许公开的准确表述</li><li>真实价格、优惠截止时间、免运地区与门槛</li><li>户外场地、室内窗边固定机位和静止车辆</li><li>一名可完成正面佩戴与手部演示的创作者</li><li>品牌标志、产品名与 CTA 文案的透明底素材</li></ul></div><div class="brief-section"><h5>剪辑要求</h5><ul class="mini-list"><li>成片 16-18 秒，9:16，主体与字幕均放在平台安全区内。</li><li>前 6 秒不超过 3 个镜头，但每个镜头都必须产生新的信息：外观、透明状态、深色状态。</li><li>功能词出现时必须与对应视觉证据同帧；不要把包装字样或屏幕字幕写入口播栏。</li><li>全程添加逐句烧录字幕，每屏不超过两行，核心机制词与优惠数字可用单一强调色。</li><li>使用硬切或同构图匹配剪辑，不需要复杂转场；从 8 秒起每 1-2 秒刷新场景。</li><li>结尾 CTA 至少保留 1.5 秒，箭头只指向真实链接区域，不遮挡产品与字幕。</li><li>交付无字幕净版、字幕版和首帧封面各一份，便于后续变量测试。</li></ul></div></div>
+              </div>
+              <div class="action-card test">
+                <span class="action-label">下一步测试</span>
+                <p>首轮只测试 Hook：A 版沿用产品贴脸加好奇招呼，B 版改为“进出室内外不用换眼镜”的结果型开场；中后段镜头、口播、报价与 CTA 全部保持一致，以 3 秒留存、落地页点击率和购买转化判断胜者。</p>
+              </div>
+            </div>
+          </section>
+        
+                  </div>
+                </div>
+              </div>
+            </section>
+            
+            <section class="detail-workspace" id="sample-1504013120894213">
+              <div class="workspace-head">
+                <div>
+                  <div class="workspace-kicker">选中视频</div>
+                  <h3>Tifosi Optics</h3>
+                  <p>极短品牌片用运动状态和低干扰承诺抢停留；适合借情绪，不足以承担处方机制教育。</p>
+                </div>
+                <div class="workspace-badges">
+                  <span class="badge">B｜品牌短钩子</span>
+                  <span class="badge alt">中相似｜机制参考</span>
+                </div>
+              </div>
+
+              <div class="workspace-grid">
+                <div class="media-panel">
+                  <div class="video-shell"><video controls preload="metadata" poster="by_ad/1504013120894213/keyframes/k01.jpg" src="by_ad/1504013120894213/ad.mp4"></video></div>
+                  <div class="media-meta">
+                    <span>时长 13.227s</span>
+                    <span>存活 40 天</span>
+                    <span>Hook 无干扰状态承诺</span>
+                    <span>CTA 了解产品</span>
+                  </div>
+                  <div class="actions">
+                    <a href="https://www.facebook.com/ads/library/?id=1504013120894213" target="_blank" rel="noopener">广告库</a>
+                    <a href="by_ad/1504013120894213/ad.mp4" target="_blank" rel="noopener">视频源</a>
+                    <a href="https://tifosioptics.com/products/vogel-xc" target="_blank" rel="noopener">落地页</a>
+                  </div>
+                </div>
+
+                <div class="detail-panel">
+                  <div class="tab-bar">
+                    <button class="tab is-active" type="button" data-tab="why">为什么它能打</button>
+                    <button class="tab" type="button" data-tab="how">具体怎么拍的</button>
+                    <button class="tab" type="button" data-tab="remake">我们怎么复刻</button>
+                  </div>
+                  <div class="tab-shell">
+                    
+          <section class="tab-panel is-active" data-tab-panel="why">
+            <div class="spotlight">
+              <span class="spotlight-label">这条为什么值得看</span>
+              <p>极短品牌片用运动状态和低干扰承诺抢停留；适合借情绪，不足以承担处方机制教育。</p>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>Transcript Source</h4>
+                <p>本地 ad.mp4 的 Whisper base 多语言模型英文转写（transcript.txt、transcript.srt、transcript.json）；0-8 秒共三段，首段存在明显误识别，因此仅把可恢复语义作为辅助，主判断来自 contact_sheet.jpg 与 keyframes/。未使用广告正文或落地页文案补全口播。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Teardown Mode</h4>
+                <p>weak-transcript-visual-primary</p>
+              </div>
+              <div class="detail-card">
+                <h4>为什么它能打</h4>
+                <p>旁白没有堆参数，而是把产品角色压缩为“它尽责、我专注”的单一结果，认知负担低。；画面始终让镜片成为视觉中心，两位模特和两种镜面色只负责刷新，不稀释产品识别。；最后一句关于外观的收益与女性模特造型回切精确同步，使抽象承诺在画面上得到最直接的兑现。；倾斜画框用低成本后期制造运动感，适合没有大规模动作素材时维持节奏。；广告仍在投放且存活 40 天，只能说明素材被持续保留；没有效果指标，不能据此断言转化优异。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Hook 判断</h4>
+                <p>窗口：0.0-3.0s：黑底中的倾斜竖幅先给女性模特与紫色镜面大镜片的近景，轻微转头与角度切换持续突出镜片；旁白以一个关于佩戴物不再妨碍使用者的假设开场，但首句转写较弱。；打断方式：好奇提问 + 产品视觉占位 + 造型吸引；停留理由：镜面大镜片几乎占据脸部视觉中心，倾斜画框打破常规竖屏构图；开放式假设让观众迅速把“装备会不会碍事”代入自己的使用场景。；风险：首句听写不清会削弱信息进入；同时前 3 秒只有佩戴特写，没有动作或性能结果，若观众不被造型吸引，问题无法立刻获得画面证明。</p>
+              </div>
+              <div class="detail-card">
+                <h4>结构判断</h4>
+                <p>广告以“佩戴装备能否退出注意力中心”的疑问抓取注意，随后用两位模特的镜片特写把产品持续留在视觉中心；旁白依次给出“装备尽责—我专注做事—外观仍好看”的简短价值链，最后以品牌与口号收口。注意、理解与身份认同路径完整，但信任和行动层明显不足：没有动作演示、功能参数、第三方证明、价格利益或明确 CTA。</p>
+              </div>
+              <div class="detail-card">
+                <h4>说服机制</h4>
+                <ul class="mini-list"><li>机制：低干扰价值主张；证据：3-6 秒旁白把产品描述为完成自身职责、让使用者专注任务。；作用：把复杂性能压缩成容易理解的使用结果，减少观众理解成本。</li><li>机制：身份与造型向往；证据：两位模特、两种镜面色与连续面部特写承担全部视觉内容，6-8 秒旁白再明确外观收益。；作用：让观众既想象自己在使用，也想象自己佩戴后的形象。</li><li>机制：产品持续可见；证据：0-8.2 秒几乎每个镜头都让镜片占据画面核心，最后再用品牌尾卡锁定记忆。；作用：即使没有参数说明，也能形成品类与外形识别。</li><li>机制：品牌口号记忆；证据：8.2 秒后以品牌标识和英文屏幕口号长时间收尾。；作用：强化品牌归属，但更偏上层认知，不能替代购买理由。</li></ul>
+              </div>
+              <div class="detail-card">
+                <h4>Offer 结构</h4>
+                <p>产品与卖法：给定链接指向单品落地页，但广告本身以品牌与外观认知为主。；价格 / 优惠：画面和转写中均未出现价格、折扣、套装或限时信息。；信任堆叠：未展示测评、评论、保证、认证、配送或性能验证。；CTA：软性品牌收口；尾卡只有品牌标识与屏幕口号，没有明确点击、购买或了解更多指令。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="how">
+            <div class="detail-card detail-wide"><h4>关键帧证据</h4><p>首帧主体：女性模特侧脸与紫色镜面大镜片，产品面积大于任何文字元素。；可见证明：仅能证明两种外观配色和上脸效果，不能证明稳固、清晰度、防护或其他性能。；视听对齐：3-6 秒的低干扰承诺由户外佩戴者承接，但缺少行动实证；6-8 秒的外观收益与女性模特造型回切高度一致，是全片最清晰的口播—画面对齐点。</p><div class="keyframe-strip"><img src="by_ad/1504013120894213/contact_sheet.jpg" alt="keyframe contact sheet" /></div><ul class="mini-list"><li>0.0-1.8s｜女性模特侧脸极近景，紫色镜面大镜片居中；画面被裁成倾斜竖幅并置于黑底，头部有轻微运动。</li><li>1.8-3.4s｜女性模特从正面到侧面的短切，镜片和镜腿始终可见；约 2.9 秒转入户外男性模特。</li><li>3.4-6.3s｜男性模特在户外佩戴青绿色镜面款，仍以脸部和镜片近景为主，仅有头部角度变化，没有出现跑步、骑行或测试动作。</li><li>6.3-8.2s｜画面切回女性模特，从后侧转到完整侧脸，镜面镜片与紫色上衣形成统一造型。</li><li>8.2-13.227s｜蓝绿色模特背景上持续显示 TIFOSI 品牌标识与屏幕口号“MADE FOR THIS”，尾卡近 5 秒基本不变。</li></ul></div>
+            <div class="detail-card detail-wide">
+              <h4>口播事实时间轴</h4>
+              <p>音轨存在旁白，但首句转写不可靠，且 8 秒后转写未记录新口播；时间轴只保留三段真实可支持内容，不用屏幕口号冒充旁白。</p><div class="table-wrap"><table><thead><tr><th>时间</th><th>转写可信度</th><th>原文</th><th>口播事实摘要</th><th>证据说明</th></tr></thead><tbody><tr><td>0.0-3.0s</td><td>weak</td><td>What if I wear, got out of the way?</td><td>提出一个假设：佩戴装备不再妨碍使用者或抢占注意力。</td><td>首句被识别成语法不完整的“What if I wear...”，具体主语无法可靠确认；这里只保留可恢复的低干扰语义，不补写产品名。</td></tr><tr><td>3.0-6.0s</td><td>clear</td><td>Just did its job and let me do mine.</td><td>装备只需完成自己的职责，让使用者专注完成自己的任务。</td><td>对应转写中的“did its job”和“let me do mine”语义。</td></tr><tr><td>6.0-8.0s</td><td>clear</td><td>And make me look good doing it.</td><td>除了不干扰行动，佩戴时还应让使用者看起来更好。</td><td>对应转写最后一句；画面同步回到女性模特的镜面镜片造型特写。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-card detail-wide"><h4>完整口播原文</h4><pre class="transcript-full">What if I wear, got out of the way?
+ Just did its job and let me do mine.
+ And make me look good doing it.</pre></div>
+            <div class="detail-card detail-wide">
+              <h4>时间轴拉片</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>功能段</th><th>内容</th><th>英文脚本（音轨优先）</th><th>为什么重要</th></tr></thead><tbody><tr><td>0.0-1.8s</td><td>钩子</td><td>口播：弱转写支持：假设佩戴装备能够不再妨碍使用者；具体主语不确定。｜画面：女性模特侧脸极近景，紫色镜面大镜片居中；画面被裁成倾斜竖幅并置于黑底，头部有轻微运动。</td><td>What if I wear, got out of the way?</td><td>先用镜片面积、反光与非水平构图抢占注意力，再用问题打开“装备低干扰”的利益点。</td></tr><tr><td>1.8-3.4s</td><td>hook延展 / 产品展示</td><td>口播：首句收尾并进入“装备完成自己的职责”的陈述。｜画面：女性模特从正面到侧面的短切，镜片和镜腿始终可见；约 2.9 秒转入户外男性模特。</td><td>What if I wear, got out of the way? Just did its job and let me do mine.</td><td>用不同角度和人物交接维持刷新，同时让产品轮廓在不讲参数的情况下被看清。</td></tr><tr><td>3.4-6.3s</td><td>mechanism / benefit</td><td>口播：较清楚地表达：装备做好自己的事，让使用者做自己的事。｜画面：男性模特在户外佩戴青绿色镜面款，仍以脸部和镜片近景为主，仅有头部角度变化，没有出现跑步、骑行或测试动作。</td><td>Just did its job and let me do mine. And make me look good doing it.</td><td>旁白把产品定位成不抢注意力的工具，户外人物提供运动语境暗示；但画面只是使用者联想，不构成功能实证。</td></tr><tr><td>6.3-8.2s</td><td>identity / style payoff</td><td>口播：较清楚地表达：佩戴装备做事时也要看起来不错。｜画面：画面切回女性模特，从后侧转到完整侧脸，镜面镜片与紫色上衣形成统一造型。</td><td>And make me look good doing it.</td><td>口播的外观收益与模特造型在同一拍兑现，把单纯性能想象补成“能用也好看”的身份价值。</td></tr><tr><td>8.2-13.227s</td><td>brand lockup</td><td>口播：转写未记录新口播。｜画面：蓝绿色模特背景上持续显示 TIFOSI 品牌标识与屏幕口号“MADE FOR THIS”，尾卡近 5 秒基本不变。</td><td></td><td>长尾卡有利于识别品牌与记住口号，但没有产品名、价格、利益点或行动指令，且静止时长占全片约三分之一以上。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>视觉工程</h4>
+                <p>首帧主体：女性模特侧脸与紫色镜面大镜片，产品面积大于任何文字元素。；镜头模式：9:16 黑底上的倾斜竖幅人像；女性室内近景、男性户外近景、女性回切、品牌尾卡。；刷新节奏：0-8.2 秒约每 1-3 秒发生人物、角度或场景刷新；8.2 秒后近 5 秒保持同一尾卡。；景别组合：几乎全部为脸部近景和侧脸特写，少量正面角度；无全身、手持产品、运动广角或性能细节镜头。；文字密度：前段无可见文字覆盖，尾卡集中出现品牌标识与一条英文屏幕口号，整体为轻覆盖。；动作线索：轻微转头、人物切换、倾斜画框切换与镜片反光；没有可验证性能的动作。；可见证明：仅能证明两种外观配色和上脸效果，不能证明稳固、清晰度、防护或其他性能。；视听对齐：3-6 秒的低干扰承诺由户外佩戴者承接，但缺少行动实证；6-8 秒的外观收益与女性模特造型回切高度一致，是全片最清晰的口播—画面对齐点。</p>
+              </div>
+              <div class="detail-card">
+                <h4>留存假设</h4>
+                <p>前段增益：首屏的大面积镜面镜片、倾斜构图和问题式旁白，可能在前 1-2 秒获得产品审美型观众的停留。；drop risk：3-6 秒旁白开始承诺“让我做自己的事”时，画面仍只是静态佩戴近景，没有动作或结果，功能导向观众可能流失。；中段承接：6-8 秒外观收益与女性模特回切同步，信息最容易被理解；镜片配色切换也提供视觉刷新。；completion risk：8.2 秒起的尾卡接近 5 秒且缺少新信息，最可能造成完播前流失；这是待投放验证的假设，不代表已有平台数据。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="remake">
+            <div class="action-grid">
+              <div class="action-card steal">
+                <span class="action-label">值得借</span>
+                <p>保留“一个低干扰核心利益 + 全程产品占位 + 最后一拍身份/外观兑现”的对齐结构，并用不同人物或配色做刷新。</p>
+              </div>
+              <div class="action-card avoid">
+                <span class="action-label">不要照抄</span>
+                <p>不要复制近 5 秒的静态品牌尾卡，也不要只用佩戴近景代替性能证明；这会让功能承诺停留在姿态而非证据。</p>
+              </div>
+              <div class="action-card recipe">
+                <span class="action-label">给视频制作的需求单</span>
+                <div class="brief-block"><div class="brief-section"><h5>拍摄目标</h5><p>延续原片的高级镜片造型与简短价值链，同时补上一个能看懂的运动实证和一个能执行的购买动作，把品牌认知素材升级为单品转化素材。</p></div><div class="brief-section"><h5>脚本要求</h5><ul class="mini-list"><li>0-2 秒用一句问题或反常识句指出：运动时，眼镜不应成为需要分心处理的装备；不要复刻原英文句。</li><li>2-4 秒只讲一个经品牌核验的核心性能事实，并说明它如何减少运动中的干扰；未经验证的卖点不得写入。</li><li>4-6 秒让创作者用第一人称描述真实动作结果，例如无需反复调整或能够持续专注，但必须与实际拍摄结果一致。</li><li>6-8 秒补一句外观或身份收益，与模特回切和第二配色同步。</li><li>8-13 秒读出产品名、重复一个核心利益，并给出明确行动指令；若无促销，不虚构折扣或稀缺性。</li></ul></div><div class="brief-section"><h5>分镜要求</h5><ul class="mini-list"><li>0.0-1.5 秒：女性运动者侧脸镜片极近景，黑底倾斜画框进入，首句字幕同步出现。</li><li>1.5-3.0 秒：正面与侧面各一个短切，拍清镜片覆盖与镜腿；画面标注唯一已核验卖点。</li><li>3.0-5.0 秒：同一人物进入真实跑步或骑行动作，中近景保持眼镜可见，不用纯摆拍。</li><li>5.0-6.5 秒：给动作中的稳定近景或主观视角，专门证明前述卖点，避免新增第二个主张。</li><li>6.5-8.0 秒：切换第二位人物或第二配色，以户外侧脸特写刷新画面。</li><li>8.0-10.5 秒：回到第一位人物完成造型回报，并叠加产品名与一句短利益总结。</li><li>10.5-13.2 秒：产品静物或清晰上脸画面配品牌标识、产品名和 CTA；静态尾卡控制在 2.5 秒以内。</li></ul></div><div class="brief-section"><h5>素材要求</h5><ul class="mini-list"><li>Vogel XC 实物至少 2 个可区分的镜片配色，并确认均为可售款。</li><li>两位可执行轻量跑步或骑行动作的创作者，以及一处干净室内背景和一处户外运动场景。</li><li>品牌提供的已核验卖点清单、产品准确名称、合规 CTA 与当前真实优惠信息；没有优惠则明确标注无优惠。</li><li>品牌 Logo 矢量文件、产品透明底图或高分辨率静物图、字体与安全色规范。</li><li>每个动作至少拍摄竖屏近景、中景和 60fps 备用慢动作各一条，保证镜片始终清晰可见。</li></ul></div><div class="brief-section"><h5>剪辑要求</h5><ul class="mini-list"><li>成片 12-14 秒，9:16、1080×1920；人物眼睛、产品名和 CTA 全部留在平台安全区。</li><li>前 8 秒每 1-2 秒完成一次角度、人物或动作意义刷新；不使用无信息价值的重复近景。</li><li>旁白逐句配中文字幕，弱化装饰性大段文字；屏幕卖点必须与当拍画面一一对应。</li><li>可保留倾斜画框作为视觉母题，但转场只在人物或场景交接处使用，避免持续旋转影响产品辨识。</li><li>配乐压在旁白下方，关键动作可加轻量环境音；尾卡最多 2.5 秒，并保留产品名、单一利益点和 CTA。</li></ul></div></div>
+              </div>
+              <div class="action-card test">
+                <span class="action-label">下一步测试</span>
+                <p>优先测试“尾段信息分配”：A 版保持现有约 5 秒品牌尾卡，B 版把尾卡缩至 2.5 秒并用释放出的时长加入一段真实运动实证；其余人物、旁白核心和配色不变，对比 3 秒留存、完播率与落地页点击率。</p>
+              </div>
+            </div>
+          </section>
+        
+                  </div>
+                </div>
+              </div>
+            </section>
+            
+            <section class="detail-workspace" id="sample-1548660463274232">
+              <div class="workspace-head">
+                <div>
+                  <div class="workspace-kicker">选中视频</div>
+                  <h3>Ancienflow.NC04</h3>
+                  <p>从“大牌太贵”切入，15 秒内完成包覆、防风和变色利益；与 Halo 的新品牌直效阶段最接近。</p>
+                </div>
+                <div class="workspace-badges">
+                  <span class="badge">A｜高相似新卖家</span>
+                  <span class="badge alt">高相似｜新卖家</span>
+                </div>
+              </div>
+
+              <div class="workspace-grid">
+                <div class="media-panel">
+                  <div class="video-shell"><video controls preload="metadata" poster="by_ad/1548660463274232/keyframes/k01.jpg" src="by_ad/1548660463274232/ad.mp4"></video></div>
+                  <div class="media-meta">
+                    <span>时长 15.071s</span>
+                    <span>存活 35 天</span>
+                    <span>Hook 大牌贵 / 普通款不够</span>
+                    <span>CTA 了解 / 购买</span>
+                  </div>
+                  <div class="actions">
+                    <a href="https://www.facebook.com/ads/library/?id=1548660463274232" target="_blank" rel="noopener">广告库</a>
+                    <a href="by_ad/1548660463274232/ad.mp4" target="_blank" rel="noopener">视频源</a>
+                    <a href="https://www.ancienflow.com/products/unisex-photochromic-cycling-sunglasses---windproof-for-road-bike-day-and-night-outdoor-sports-use-6-2" target="_blank" rel="noopener">落地页</a>
+                  </div>
+                </div>
+
+                <div class="detail-panel">
+                  <div class="tab-bar">
+                    <button class="tab is-active" type="button" data-tab="why">为什么它能打</button>
+                    <button class="tab" type="button" data-tab="how">具体怎么拍的</button>
+                    <button class="tab" type="button" data-tab="remake">我们怎么复刻</button>
+                  </div>
+                  <div class="tab-shell">
+                    
+          <section class="tab-panel is-active" data-tab-panel="why">
+            <div class="spotlight">
+              <span class="spotlight-label">这条为什么值得看</span>
+              <p>从“大牌太贵”切入，15 秒内完成包覆、防风和变色利益；与 Halo 的新品牌直效阶段最接近。</p>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>Transcript Source</h4>
+                <p>本地 ad.mp4 音轨经 multilingual Whisper base（language=en）生成的 transcript.txt、transcript.srt 与 transcript.json；未使用广告正文或屏幕字替代口播。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Teardown Mode</h4>
+                <p>spoken-audio-primary</p>
+              </div>
+              <div class="detail-card">
+                <h4>为什么它能打</h4>
+                <p>它把一个需要解释的双功能产品压缩成清晰的现场反转：口播先质疑“普通透明镜”，画面马上给全包覆特写；口播预告变色，画面随即切到阳光下的深色佩戴状态；随后再用高价外观联想和反大牌溢价完成价值翻译。骑行人设、摩托车环境与功能诉求高度一致，使广告像圈内人的产品发现而非棚拍推销。有效点在于信息与画面节拍同步，而不是单纯依赖快剪；局限是变色为前后切换、高速防风仅靠口述。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Hook 判断</h4>
+                <p>窗口：0.00-3.00 秒：摩托车聚会现场，一名穿骑行背心的男子戴透明大框眼镜，镜外人物用点名式问题挑战其选择，对方立即反问。；打断方式：身份场景+同伴质疑式问题钩子。；停留理由：真实骑行环境、人物造型与“这副眼镜是不是太普通”的轻冲突同时出现，目标骑手能在一秒内识别与自己有关的场景，并等待反转。；风险：前 3 秒还没有出现变色结果，且“峡谷骑行”的语境较窄；非骑行人群可能在产品反转前流失。</p>
+              </div>
+              <div class="detail-card">
+                <h4>结构判断</h4>
+                <p>广告按“同伴质疑透明镜片→全包覆结构解释→防风功能主张→变色前后态揭晓→昂贵外观与价格锚定→反大牌溢价→直接购买”推进。注意、理解和价值判断衔接紧凑；信任环节偏弱，因为高速防风没有实测，结尾也没有价格、评价、保障或配送信息。</p>
+              </div>
+              <div class="detail-card">
+                <h4>说服机制</h4>
+                <ul class="mini-list"><li>最主要的三项机制是：一，同伴挑战式对话，把广告伪装成骑手现场交流并制造轻社交压力；二，透明镜框特写与深色佩戴前后态，让“全包覆+变色”在数秒内可视化；三，先呈现高价骑行眼镜的外观联想，再反对大品牌溢价，建立平替价值。摩托车聚会背景持续提供身份认同，但没有用户评价、权威背书或风险逆转。</li></ul>
+              </div>
+              <div class="detail-card">
+                <h4>Offer 结构</h4>
+                <p>视频围绕单副眼镜做直接销售：不报实际成交价，而用约 150 美元的高价预期和“大牌溢价”建立对比，再以“很便宜”的口头框架硬收口。片内未展示明确折扣、保证、评价、免邮或退换承诺，CTA 是直接购买而非教育型了解更多。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="how">
+            <div class="detail-card detail-wide"><h4>关键帧证据</h4><p>9:16 手持 UGC，一处真实摩托车聚会场地、一名主要出镜者。首帧为透明镜片佩戴中近景，随后用镜外手持产品的超近景展示结构，再硬切至深色镜片佩戴并移到阳光更强的背景。前 8 秒约每 1.5-3 秒出现一次有意义的视觉变化，后半段主要是稳定人像口播。景别集中在中近景和产品特写，抽取关键帧未见重字幕或图形覆盖。核心证据是外观前后态，不是连续变色过程，也没有真实高速防风画面。</p><div class="keyframe-strip"><img src="by_ad/1548660463274232/contact_sheet.jpg" alt="keyframe contact sheet" /></div><ul class="mini-list"><li>0.00-2.68｜竖屏手持中近景；戴透明包覆眼镜的男子站在大量摩托车前，人物和使用场景同框。</li><li>2.68-4.36｜镜外手把透明镜框推到镜头前，正面轮廓和包覆面积占据画面中心。</li><li>4.36-6.12｜继续展示透明全包覆镜框及其贴脸轮廓，没有真实骑行或风洞测试。</li><li>6.12-7.78｜画面从手持透明镜框切到男子佩戴深色镜片，并从棚下过渡到更明亮的室外背景。</li><li>7.78-10.92｜人物在阳光下佩戴深色大镜片，摩托车和骑手人群继续充当生活方式背景。</li><li>10.92-15.07｜深色镜片佩戴中近景持续到结尾，人物正对镜头说话；抽取关键帧未见明确价格、优惠或保障卡片。</li></ul></div>
+            <div class="detail-card detail-wide">
+              <h4>口播事实时间轴</h4>
+              <p>口播主线完整可用；仅个别词形与末段结束时间存在轻微不确定。所有事实均来自本地音轨转录，画面文字未被当作口播。</p><div class="table-wrap"><table><thead><tr><th>时间</th><th>转写可信度</th><th>原文</th><th>口播事实摘要</th><th>证据说明</th></tr></thead><tbody><tr><td>0.00-2.68</td><td>clear</td><td>Yo, Mick, you really wearing plain clear glasses for the canyon run?</td><td>拍摄者点名询问对方，为何在峡谷骑行时戴一副看起来普通的透明眼镜。</td><td>与 SRT 第 1 段一致。</td></tr><tr><td>2.68-4.36</td><td>clear</td><td>Plane? Nah bro, look at the full wrap.</td><td>对方质疑“普通”这一判断，随后提醒注意镜框的全包覆造型。</td><td>由 SRT 第 2-3 段连贯还原。</td></tr><tr><td>4.36-6.12</td><td>clear</td><td>Zero wind at 80 miles an hour, but watch this.</td><td>口播声称高速骑行时几乎没有风感，并提示继续观看下一项变化。</td><td>转录包含具体时速主张，但画面未展示真实高速测试。</td></tr><tr><td>6.12-7.78</td><td>clear</td><td>Boom, color changing lenses. Damn.</td><td>口播揭示镜片会变色，紧接着出现简短惊讶反应。</td><td>与 SRT 第 5-6 段及透明镜片转深色佩戴画面对齐。</td></tr><tr><td>7.78-10.92</td><td>partial</td><td>They actually look like those expensive riding shapes now, but they cost like 150?</td><td>对话将变色后的外观类比为昂贵骑行眼镜，并提出大约 150 美元的价格预期。</td><td>Whisper 对 riding shades/shapes 的具体词形可能有误，但“昂贵外观+约 150 美元预期”的语义清楚。</td></tr><tr><td>10.92-13.24</td><td>clear</td><td>Exactly, but stop getting finesse by the big brands.</td><td>口播劝观众不要继续为大品牌支付过高溢价。</td><td>与 SRT 第 9 段一致。</td></tr><tr><td>13.24-15.07</td><td>partial</td><td>Grab them right here, dirt cheap, if you know you know.</td><td>口播催促观众从当前入口购买，并强调价格很低。</td><td>原转录时间戳延伸至 15.72 秒，这里按实际成片 15.071 秒截断；末尾俚语不影响购买号召的判断。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-card detail-wide"><h4>完整口播原文</h4><pre class="transcript-full">Yo, Mick, you really wearing plain clear glasses for the canyon run?
+ Plane?
+ Nah bro, look at the full wrap.
+ Zero wind at 80 miles an hour, but watch this.
+ Boom, color changing lenses.
+ Damn.
+ They actually look like those expensive riding shapes now,
+ but they cost like 150?
+ Exactly, but stop getting finesse by the big brands.
+ Grab them right here, dirt cheap, if you know you know.</pre></div>
+            <div class="detail-card detail-wide">
+              <h4>时间轴拉片</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>功能段</th><th>内容</th><th>英文脚本（音轨优先）</th><th>为什么重要</th></tr></thead><tbody><tr><td>0.00-2.68</td><td>hook/problem</td><td>口播：以同伴口吻质疑透明眼镜是否适合峡谷骑行。｜画面：竖屏手持中近景；戴透明包覆眼镜的男子站在大量摩托车前，人物和使用场景同框。</td><td>Yo, Mick, you really wearing plain clear glasses for the canyon run?</td><td>先用身份场景筛选受众，再用轻微社交挑战制造必须回应的问题。</td></tr><tr><td>2.68-4.36</td><td>mechanism/reframe</td><td>口播：对方否认其“普通”，要求注意全包覆结构。｜画面：镜外手把透明镜框推到镜头前，正面轮廓和包覆面积占据画面中心。</td><td>Plane? Nah bro, look at the full wrap.</td><td>口播中的结构卖点立即获得产品特写支持，把抽象解释变成一眼可懂的形状证据。</td></tr><tr><td>4.36-6.12</td><td>functional_claim</td><td>口播：声称高速下也能显著隔绝风，并预告还有下一项变化。｜画面：继续展示透明全包覆镜框及其贴脸轮廓，没有真实骑行或风洞测试。</td><td>Zero wind at 80 miles an hour, but watch this.</td><td>功能承诺把外形与骑行痛点连接起来，但证据层级仍是结构暗示而非实测。</td></tr><tr><td>6.12-7.78</td><td>demo/reveal</td><td>口播：宣布镜片会变色，随后用惊讶反应确认变化。｜画面：画面从手持透明镜框切到男子佩戴深色镜片，并从棚下过渡到更明亮的室外背景。</td><td>Boom, color changing lenses. Damn.</td><td>声音中的揭晓词与视觉前后态在同一节拍发生，是全片最强的理解与留存节点。</td></tr><tr><td>7.78-10.92</td><td>value_anchor</td><td>口播：将深色佩戴效果类比昂贵骑行眼镜，并抛出约 150 美元的价格预期。｜画面：人物在阳光下佩戴深色大镜片，摩托车和骑手人群继续充当生活方式背景。</td><td>They actually look like those expensive riding shapes now, but they cost like 150?</td><td>先让观众看到“高价感”外观，再提出价格锚点，使功能展示转入价值判断。</td></tr><tr><td>10.92-15.07</td><td>offer/cta</td><td>口播：反对大品牌溢价，强调价格便宜并催促从当前入口购买。｜画面：深色镜片佩戴中近景持续到结尾，人物正对镜头说话；抽取关键帧未见明确价格、优惠或保障卡片。</td><td>Exactly, but stop getting finesse by the big brands. Grab them right here, dirt cheap, if you know you know.</td><td>态度化结论让购买理由简单直接，但静态收尾和缺少可核验的报价信息会削弱临门一脚。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>视觉工程</h4>
+                <p>9:16 手持 UGC，一处真实摩托车聚会场地、一名主要出镜者。首帧为透明镜片佩戴中近景，随后用镜外手持产品的超近景展示结构，再硬切至深色镜片佩戴并移到阳光更强的背景。前 8 秒约每 1.5-3 秒出现一次有意义的视觉变化，后半段主要是稳定人像口播。景别集中在中近景和产品特写，抽取关键帧未见重字幕或图形覆盖。核心证据是外观前后态，不是连续变色过程，也没有真实高速防风画面。</p>
+              </div>
+              <div class="detail-card">
+                <h4>留存假设</h4>
+                <p>前 3 秒的骑手身份场景和同伴质疑有望抓住精准人群；3-8 秒的产品贴镜头与透明转深色是最强持留区。8 秒后画面长期停留在同一人物中近景，且价格与高速防风缺少可见证据，可能造成掉量；最后的态度化 CTA 能促使已有兴趣者行动，但不太能挽回犹豫人群。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="remake">
+            <div class="action-grid">
+              <div class="action-card steal">
+                <span class="action-label">值得借</span>
+                <p>保留“质疑开场→把产品推近镜头解释结构→在同一人物上揭示另一种镜片状态”的三拍机制，并让每句卖点在当下就有对应画面。</p>
+              </div>
+              <div class="action-card avoid">
+                <span class="action-label">不要照抄</span>
+                <p>不要复制未经实测的具体高速防风数字，也不要只说便宜却不展示真实价格或可兑现的购买条件；这两处会透支可信度。</p>
+              </div>
+              <div class="action-card recipe">
+                <span class="action-label">给视频制作的需求单</span>
+                <div class="brief-block"><div class="brief-section"><h5>拍摄目标</h5><p>让冷受众在 8 秒内同时理解这副眼镜的全包覆防风价值与光致变色价值，并在 15 秒内获得可核验的价格和购买理由。</p></div><div class="brief-section"><h5>脚本要求</h5><ul class="mini-list"><li>0-2 秒用骑手之间的真实问题开场，直接指出透明镜片在骑行场景中的反常感，不照抄原广告措辞。</li><li>2-4 秒用一句话解释全包覆结构如何减少迎面风，避免使用未验证的时速数字。</li><li>4-6 秒提示观众看现场验证，并让口播与可见的受控风演示同步。</li><li>6-9 秒明确说明镜片遇强光变深，并用连续变化画面支持，不用单纯前后硬切冒充过程。</li><li>9-12 秒把功能转成用户利益：白天与光线较弱时少换一副眼镜，同时仅使用已核实的产品能力。</li><li>12-15 秒报真实售价或真实优惠，并只加入当前确实可提供的配送、退换或保障后发出购买 CTA。</li></ul></div><div class="brief-section"><h5>分镜要求</h5><ul class="mini-list"><li>镜头 1（0-2 秒）：摩托车旁的骑手戴透明镜片看向镜头，环境中的车和头盔清楚可辨。</li><li>镜头 2（2-4 秒）：镜外手把产品推到镜头前，正面与侧面各给一个短特写，显示包覆弧度。</li><li>镜头 3（4-6 秒）：在安全可控条件下用风扇或气流带做防风对照，人物眼部与气流指示物同框。</li><li>镜头 4（6-9 秒）：固定机位、锁定曝光，把镜片从阴影移到阳光下，连续记录颜色变化。</li><li>镜头 5（9-11 秒）：同一骑手在阳光下佩戴深色镜片，轻转头展示正面和侧面效果。</li><li>镜头 6（11-13 秒）：产品近景叠加经核实的实际售价或对比信息，背景保持骑行场景。</li><li>镜头 7（13-15 秒）：产品、人物和购买 CTA 同框，展示真实可兑现的优惠或保障；没有则只报价格与购买入口。</li></ul></div><div class="brief-section"><h5>素材要求</h5><ul class="mini-list"><li>可正常变色的实物眼镜及清洁后的备用一副</li><li>一名真实骑手、摩托车或公路车、头盔与自然骑行穿搭</li><li>可从阴影快速进入阳光的安全拍摄点</li><li>小型风扇、轻质气流指示带与固定手机支架</li><li>品牌标识、产品正面和侧面高清特写</li><li>已经业务确认的售价、优惠、配送与退换保障信息</li></ul></div><div class="brief-section"><h5>剪辑要求</h5><ul class="mini-list"><li>成片 14-16 秒、9:16 竖屏；前 8 秒每 1.5-2.5 秒完成一次信息刷新，后半段不保留超过 3 秒的纯人像静态口播。</li><li>保留自然手持质感，但产品近景和连续变色镜头必须稳定、对焦准确，并锁定曝光和白平衡。</li><li>所有真实口播配烧录字幕；屏幕卖点以独立短标签呈现，不能把屏幕字写成口播证据。</li><li>透明到深色的展示优先使用连续镜头或明确时间压缩标识，禁止用不加说明的跳切伪装即时变色。</li><li>对话声优先于现场环境声，音乐只作低音量节奏底；关键揭晓处可加一次轻音效。</li><li>价格、CTA 和保障放在安全区内，最后至少停留 1.5 秒，且不使用未获确认的承诺。</li></ul></div></div>
+              </div>
+              <div class="action-card test">
+                <span class="action-label">下一步测试</span>
+                <p>仅测试首屏变量：A 版保留同伴质疑式对话，B 版首帧直接做同一人物透明/深色镜片对照；其余口播、镜头、报价和 CTA 完全一致，以 3 秒留存和落地页点击率判断哪种钩子更强。</p>
+              </div>
+            </div>
+          </section>
+        
+                  </div>
+                </div>
+              </div>
+            </section>
+            
+            <section class="detail-workspace" id="sample-1642503603867190">
+              <div class="workspace-head">
+                <div>
+                  <div class="workspace-kicker">选中视频</div>
+                  <h3>Julbo Eyewear North America</h3>
+                  <p>手部逐件演示把技术名词翻成部件与场景收益，是 Halo 做 30 秒产品教育片的最佳结构参考之一。</p>
+                </div>
+                <div class="workspace-badges">
+                  <span class="badge">A｜技术教育结构</span>
+                  <span class="badge alt">中相似｜机制参考</span>
+                </div>
+              </div>
+
+              <div class="workspace-grid">
+                <div class="media-panel">
+                  <div class="video-shell"><video controls preload="metadata" poster="by_ad/1642503603867190/keyframes/k01.jpg" src="by_ad/1642503603867190/ad.mp4"></video></div>
+                  <div class="media-meta">
+                    <span>时长 33.451s</span>
+                    <span>存活 103 天</span>
+                    <span>Hook 手部产品导览</span>
+                    <span>CTA 品牌软收口</span>
+                  </div>
+                  <div class="actions">
+                    <a href="https://www.facebook.com/ads/library/?id=1642503603867190" target="_blank" rel="noopener">广告库</a>
+                    <a href="by_ad/1642503603867190/ad.mp4" target="_blank" rel="noopener">视频源</a>
+                    <a href="https://julbo.us/products/shield-kj" target="_blank" rel="noopener">落地页</a>
+                  </div>
+                </div>
+
+                <div class="detail-panel">
+                  <div class="tab-bar">
+                    <button class="tab is-active" type="button" data-tab="why">为什么它能打</button>
+                    <button class="tab" type="button" data-tab="how">具体怎么拍的</button>
+                    <button class="tab" type="button" data-tab="remake">我们怎么复刻</button>
+                  </div>
+                  <div class="tab-shell">
+                    
+          <section class="tab-panel is-active" data-tab-panel="why">
+            <div class="spotlight">
+              <span class="spotlight-label">这条为什么值得看</span>
+              <p>手部逐件演示把技术名词翻成部件与场景收益，是 Halo 做 30 秒产品教育片的最佳结构参考之一。</p>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>Transcript Source</h4>
+                <p>本地 ad.mp4 音轨经 whisper-cli 多语种 base 模型按英文转写生成的 transcript.json、transcript.srt 与 transcript.txt；口播判断以 JSON/SRT 时间戳为准，视频内字幕只用于核对画面时序，不作为口播来源。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Teardown Mode</h4>
+                <p>spoken-audio-primary</p>
+              </div>
+              <div class="detail-card">
+                <h4>为什么它能打</h4>
+                <p>口播按“部件—作用—机制—使用跨度—配件”递进，画面也大多在同一时刻给出对应物件，降低了性能型产品常见的理解成本。；侧翼从被手拿起到户外挡风挡光的切换，把一个不熟悉的小部件迅速翻译成可感知的山地问题解决方案。；REACTIV 0-4 提供具体技术锚点，“不用换镜片”再把参数转成单一便利承诺，同时兼顾理性相信与感性记忆。；末段用配件和 Kilian Jornet 联名不断增加新信息，既避免全片只讲镜片，也让功能价值自然落到专业户外身份。；它更像高效的产品教育素材而非强促销素材；103 天持续投放说明其结构值得参考，但缺少平台表现数据，不能仅凭存活天数断言转化优胜。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Hook 判断</h4>
+                <p>窗口：0.00-3.00s：口播直接点名 Shield 并邀请拿起观察，画面以双手把眼镜举到镜头前，从正面转向斜侧，立即露出环绕轮廓。；打断方式：实物演示＋手入镜的触觉式产品钩子；停留理由：产品在第一帧即居中且持续被手转动，口播中的“拿起来看”与动作同步，让冷受众无需背景知识也能马上知道要观察什么。；风险：开头更像门店导购，明确利益点要到约 4 秒后才出现；杂乱桌面和陈列牌也会削弱户外高性能产品的质感，陌生受众可能在理解价值前流失。</p>
+              </div>
+              <div class="detail-card">
+                <h4>结构判断</h4>
+                <p>注意力由“拿起产品看轮廓”进入，随后依次完成侧翼部件演示、挡风挡光收益解释、REACTIV 0-4 机制与适应范围说明，再把规格翻译成“从黎明前到高山强光都不换镜片”的便利，最后用收纳配件和 Kilian Jornet 联名完成身份收束。理解和价值堆叠完整，但核心变色能力缺少现场证明，行动层也没有价格、优惠或明确购买 CTA。</p>
+              </div>
+              <div class="detail-card">
+                <h4>说服机制</h4>
+                <ul class="mini-list"><li>触觉式产品导览承担首要说服：手在口播点名部件时同步旋转、捏取和展示，观众几乎不用想象就能理解轮廓与侧翼。</li><li>机制与范围锚定承担理性说服：REACTIV 0-4 的具体规格先建立技术感，再用“系列最宽适应范围”放大性能上限。</li><li>单一便利承诺承担记忆转化：把复杂光线适应能力浓缩为“黎明前到高山强光都不用换镜片”，比单独罗列参数更容易记住。</li><li>户外场景和联名承担身份说服：雪地行进画面让功能落到真实山地语境，结尾 Kilian Jornet 标识进一步把产品与高海拔运动身份绑定。</li></ul>
+              </div>
+              <div class="detail-card">
+                <h4>Offer 结构</h4>
+                <p>产品与卖法：单一联名款太阳镜的教育型产品讲解；价格 / 优惠：视频内未出现价格、折扣、套餐或限时信息。；信任堆叠：可见的技术规格标识、户外使用语境、Julbo 品牌与 Kilian Jornet 联名，以及随附收纳配件构成信任与价值堆叠；未展示评价、保证、测试结果或配送承诺。；CTA：软品牌收尾；终卡只有联名标识，没有明确的购买、了解更多或到站行动指令。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="how">
+            <div class="detail-card detail-wide"><h4>关键帧证据</h4><p>首帧主体：双手举起的眼镜正面，占据画面中上部，背景为门店式木桌与 REACTIV 陈列牌。；可见证明：侧翼位置与可操作性、镜片规格标识、户外佩戴场景、收纳袋和联名标识可见；没有风阻测试、杂光对比或镜片从暗到亮的变色实测。；视听对齐：大多数名词在被说到时都同步出现对应部件，视听对齐较强；唯有最关键的宽光线适应承诺主要由口播承担，桌面旋转镜架不足以证明性能变化。</p><div class="keyframe-strip"><img src="by_ad/1642503603867190/contact_sheet.jpg" alt="keyframe contact sheet" /></div><ul class="mini-list"><li>0.00-4.16s｜竖屏手持第一视角在木桌前举起眼镜，从正面转到侧角；产品始终居中，顶部逐句字幕同步出现。</li><li>4.16-8.00s｜双手近距离捏取、展示侧翼，并转到镜腿一侧让连接位置进入画面。</li><li>8.00-11.04s｜画面从桌面硬切到户外佩戴近景，再切到雪坡上行进者的剪影。</li><li>11.04-17.36s｜回到桌面，以镜片正面特写露出 REACTIV 0-4 标识，再转动镜架展示镜片与包覆角度。</li><li>17.36-24.64s｜主要继续在桌面旋转镜架、展示镜片内外侧，约 22.7 秒开始把眼镜靠近收纳袋。</li><li>24.64-31.67s｜双手展示收纳袋、Julbo 标识、浅蓝色连接配件，并翻面露出 KILIAN JORNET 联名标识。</li></ul></div>
+            <div class="detail-card detail-wide">
+              <h4>口播事实时间轴</h4>
+              <p>音轨持续且主体清楚，足以覆盖完整卖点弧线，因此采用 spoken-audio-primary。末尾专有名词与口号尾句置信度较低，已只保留可可靠辨认的片段；未用广告正文或屏幕字替代口播。</p><div class="table-wrap"><table><thead><tr><th>时间</th><th>转写可信度</th><th>原文</th><th>口播事实摘要</th><th>证据说明</th></tr></thead><tbody><tr><td>0.00-4.16s</td><td>clear</td><td>These are the shield. Pick them up and notice the wrap around silhouette.</td><td>点名这副 Shield，并让观众拿起它观察环绕式外形。</td><td>对应 transcript 第 1 段。</td></tr><tr><td>4.16-7.20s</td><td>clear</td><td>On the sides you&#x27;ll find removable synthetic side shields.</td><td>说明镜框两侧配有可拆卸的合成材质侧翼。</td><td>对应 transcript 第 2 段。</td></tr><tr><td>7.20-11.04s</td><td>clear</td><td>Those are blocking wind and unwanted light so you stay completely locked in.</td><td>称侧翼可阻挡风和多余光线，帮助佩戴者保持专注。</td><td>对应 transcript 第 3 段。</td></tr><tr><td>11.04-17.36s</td><td>clear</td><td>The lens is the reactive zero to four to high contrast. The widest light adaptation range available in the series.</td><td>介绍镜片为 REACTIV 0-4 高对比度规格，并称其拥有该系列中最宽的光线适应范围。</td><td>对应 transcript 第 4-5 段；规格名称与画面中的镜片标识一致。</td></tr><tr><td>17.36-24.64s</td><td>clear</td><td>From near dark, pre-dawn approaches all the way through full alpine sun without ever swapping lenses. And tucked in alongside the shield,</td><td>说明使用范围从接近黑暗的黎明前进山，一直到高山强光，全程无需更换镜片。</td><td>对应 transcript 第 6-7 段。</td></tr><tr><td>24.64-28.80s</td><td>partial</td><td>the signature Killian Jernette pouch with an attached microfiber cloth.</td><td>说明随镜附有签名款收纳袋，并带一块超细纤维布。</td><td>配件事实可辨；转写对人名的拼写不稳定，因此不据音频精确还原姓名。</td></tr><tr><td>28.80-32.92s</td><td>weak</td><td>Every condition, every mountain, every step of Kilian states of elevation.</td><td>以“每种条件、每座山”一类的全场景表达收束。</td><td>尾句前半可靠，后半涉及 Kilian 与海拔的词组识别不稳，不作完整补写。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-card detail-wide"><h4>完整口播原文</h4><pre class="transcript-full">These are the shield. Pick them up and notice the wrap around silhouette.
+ On the sides you&#x27;ll find removable synthetic side shields.
+ Those are blocking wind and unwanted light so you stay completely locked in.
+ The lens is the reactive zero to four to high contrast.
+ The widest light adaptation range available in the series.
+ From near dark, pre-dawn approaches all the way through full alpine sun
+ without ever swapping lenses. And tucked in alongside the shield,
+ the signature Killian Jernette pouch with an attached microfiber cloth.
+ Every condition, every mountain, every step of Kilian states of elevation.</pre></div>
+            <div class="detail-card detail-wide">
+              <h4>时间轴拉片</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>功能段</th><th>内容</th><th>英文脚本（音轨优先）</th><th>为什么重要</th></tr></thead><tbody><tr><td>0.00-4.16s</td><td>钩子</td><td>口播：点名 Shield，并引导观众观察环绕式外形。｜画面：竖屏手持第一视角在木桌前举起眼镜，从正面转到侧角；产品始终居中，顶部逐句字幕同步出现。</td><td>These are the shield. Pick them up and notice the wrap around silhouette.</td><td>用真实拿取动作代替抽象介绍，先建立产品识别，再把注意力导向结构差异。</td></tr><tr><td>4.16-8.00s</td><td>演示</td><td>口播：说明两侧有可拆卸的合成材质侧翼。｜画面：双手近距离捏取、展示侧翼，并转到镜腿一侧让连接位置进入画面。</td><td>On the sides you&#x27;ll find removable synthetic side shields. Those are blocking wind and unwanted light so you stay completely locked in.</td><td>口播中的部件名与手上可见部件一一对应，降低理解门槛，也把“可拆卸”从名词变成可操作特征。</td></tr><tr><td>8.00-11.04s</td><td>利益</td><td>口播：把侧翼的作用解释为挡风、挡多余光线并帮助保持专注。｜画面：画面从桌面硬切到户外佩戴近景，再切到雪坡上行进者的剪影。</td><td>Those are blocking wind and unwanted light so you stay completely locked in.</td><td>中段第一次离开桌面形成模式打断，并把小部件迅速翻译成高山环境中的实际收益。</td></tr><tr><td>11.04-17.36s</td><td>机制</td><td>口播：介绍 REACTIV 0-4 高对比镜片，以及该系列最宽的光线适应范围。｜画面：回到桌面，以镜片正面特写露出 REACTIV 0-4 标识，再转动镜架展示镜片与包覆角度。</td><td>The lens is the reactive zero to four to high contrast. The widest light adaptation range available in the series.</td><td>先给可读规格，再给范围结论，构成“技术名称＋性能上限”的理性购买理由。</td></tr><tr><td>17.36-24.64s</td><td>场景证明</td><td>口播：把使用跨度描述为从黎明前近暗环境到高山强光，并强调不必更换镜片。｜画面：主要继续在桌面旋转镜架、展示镜片内外侧，约 22.7 秒开始把眼镜靠近收纳袋。</td><td>From near dark, pre-dawn approaches all the way through full alpine sun without ever swapping lenses. And tucked in alongside the shield,</td><td>“全天候范围”被压缩成“不换镜片”这一易记收益；但画面没有真实呈现镜片由暗到亮的变化，证明力度仍主要依赖口播。</td></tr><tr><td>24.64-31.67s</td><td>价值堆叠</td><td>口播：补充签名款收纳袋与超细纤维布，并用覆盖多种条件和山地的口号收束。｜画面：双手展示收纳袋、Julbo 标识、浅蓝色连接配件，并翻面露出 KILIAN JORNET 联名标识。</td><td>the signature Killian Jernette pouch with an attached microfiber cloth. Every condition, every mountain, every step of Kilian states of elevation.</td><td>把功能叙事转成开箱完整度与联名身份价值，给结尾增加一个新的视觉信息点。</td></tr><tr><td>31.67-33.45s</td><td>品牌收口</td><td>口播：尾句在 32.92 秒前结束，未出现可确认的购买指令。｜画面：黑底 Julbo 与 Kilian Jornet 联名锁版，随后结束。</td><td>Every condition, every mountain, every step of Kilian states of elevation.</td><td>利于品牌记忆和联名归属，但没有价格、优惠或明确 CTA，转化动作需要观众自行推断。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>视觉工程</h4>
+                <p>首帧主体：双手举起的眼镜正面，占据画面中上部，背景为门店式木桌与 REACTIV 陈列牌。；镜头模式：以桌面手持产品演示为主，穿插约 3 秒户外佩戴／雪坡行进素材，最后以配件展示和黑底联名锁版结束。；刷新节奏：约每 2-4 秒通过产品转角、手部操作或硬切刷新；8-11 秒的户外双镜头是最大视觉变化，31.67 秒切入终卡。；景别组合：以手入镜的中近景和镜片／侧翼特写为主，仅户外段出现人物近景与环境远景。；文字密度：中等偏高；大部分时段顶部都有一行白字黑底字幕，右上角保留小品牌标，但没有额外参数卡或购买信息。；动作线索：拿起、旋转、捏取侧翼、翻看镜片、装入收纳袋与翻面展示联名标识。；可见证明：侧翼位置与可操作性、镜片规格标识、户外佩戴场景、收纳袋和联名标识可见；没有风阻测试、杂光对比或镜片从暗到亮的变色实测。；视听对齐：大多数名词在被说到时都同步出现对应部件，视听对齐较强；唯有最关键的宽光线适应承诺主要由口播承担，桌面旋转镜架不足以证明性能变化。</p>
+              </div>
+              <div class="detail-card">
+                <h4>留存假设</h4>
+                <p>前段增益：前 8 秒的手部操作和部件同步讲解能持续制造“下一处细节是什么”的微型期待；8 秒切入户外又提供一次明显的模式打断。；可能流失点：11-22 秒连续参数与桌面转动的画面重复度上升，且没有实际变色演示，非技术型观众可能在规格段流失。；完播驱动：24 秒后出现收纳袋、连接配件和联名标识，连续增加新物件，有机会把已被性能吸引的观众带到终卡。；可检验假设：若把“黎明前到高山强光都不用换镜片”前置到 0-3 秒，并在中段加入真实光照变化测试，预计 3 秒留存与 15 秒留存会同时高于当前产品名开场。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="remake">
+            <div class="action-grid">
+              <div class="action-card steal">
+                <span class="action-label">值得借</span>
+                <p>保留“手上部件特写＋同句口播解释作用＋立刻切到使用环境”的视听配对，并沿用“物理细节→功能收益→核心机制→场景跨度→配件／品牌”的顺序。</p>
+              </div>
+              <div class="action-card avoid">
+                <span class="action-label">不要照抄</span>
+                <p>不要复制杂乱门店桌面、长时间只旋转产品和无购买指令的结尾；尤其不要只用口播宣称核心性能，必须补拍可见的光线变化或对比测试。</p>
+              </div>
+              <div class="action-card recipe">
+                <span class="action-label">给视频制作的需求单</span>
+                <div class="brief-block"><div class="brief-section"><h5>拍摄目标</h5><p>让冷受众在 3 秒内记住一个可验证的核心收益，在 22 秒内看懂它由哪些结构和机制实现，并在结尾获得明确的下一步行动。</p></div><div class="brief-section"><h5>脚本要求</h5><ul class="mini-list"><li>0-3 秒先说可验证的结果句，例如“从天亮前到正午强光，一副镜片就够”，不要先讲品牌历史。</li><li>3-7 秒点名第一个可拆或可操作部件，同时用一句话说明它解决的具体环境问题。</li><li>7-12 秒把部件收益落到真实使用场景；所有功能表述必须来自客户确认的规格，不扩大效果。</li><li>12-18 秒说出核心技术名称与关键范围，并让规格标识或测试装置在同一秒出现。</li><li>18-24 秒把参数翻译成单一便利承诺，并用现场对比或连续测试证明，而不是只重复形容词。</li><li>24-33 秒补充随附配件／信任点，最后明确说出购买或了解更多的行动句。</li></ul></div><div class="brief-section"><h5>分镜要求</h5><ul class="mini-list"><li>镜头 1（0-3 秒）：干净背景，双手把产品从正面快速转到侧面；首句结果型口播与大字幕同步。</li><li>镜头 2（3-7 秒）：微距拍下可拆部件的取下和装回，连接点始终在画面中心。</li><li>镜头 3（7-11 秒）：切到佩戴者在风、侧光或高反差环境中的近景，再给一个能交代环境的远景。</li><li>镜头 4（11-16 秒）：回到可控灯光下拍技术标识和镜片特写，手指只指向正在讲的规格。</li><li>镜头 5（16-23 秒）：同机位完成暗处到强光的连续变化或并排对比，保留时间连续性，避免用无关风景代替证明。</li><li>镜头 6（23-28 秒）：按使用顺序展示收纳袋、清洁布和其他随附件，每件只给一个清楚动作。</li><li>镜头 7（28-33 秒）：佩戴英雄镜头后切品牌锁版，画面同时出现产品名与单一 CTA。</li></ul></div><div class="brief-section"><h5>素材要求</h5><ul class="mini-list"><li>可正常演示的产品样品至少 2 件，以及所有可拆部件和随附配件</li><li>经客户确认的功能、规格、限制条件与合规用语清单</li><li>干净木台或中性灰背景、柔光灯、可调强光源和固定机位支架</li><li>黎明／低光与强日照两种真实使用素材，或可在同一机位完成的受控光照测试</li><li>收纳袋、超细纤维布、包装及需要露出的技术标识高清素材</li><li>品牌 Logo、联名／运动员素材授权文件，以及最终落地页对应的 CTA 文案</li></ul></div><div class="brief-section"><h5>剪辑要求</h5><ul class="mini-list"><li>成片 9:16、1080×1920、30-34 秒；首帧必须是产品和动作，不用纯 Logo 片头。</li><li>除连续性能测试外，每 2-3 秒至少发生一次有意义的角度、动作或场景变化，以硬切为主，不加装饰性转场。</li><li>口播中的产品名、部件名和结果词必须与对应特写逐句对齐；核心证明段保留连续镜头，避免造成测试造假的观感。</li><li>全程烧录目标市场语言字幕，白字黑底、每次 1-2 行；放在平台安全区内，不遮住镜片、连接点和手部动作。</li><li>背景音乐只作低音量铺底，保证口播清楚；关键取下、卡入或翻转动作可保留轻微原声作为触觉反馈。</li><li>终卡控制在 1.5-2 秒，必须同时保留品牌、产品名和单一 CTA，底部交互区留白。</li></ul></div></div>
+              </div>
+              <div class="action-card test">
+                <span class="action-label">下一步测试</span>
+                <p>变量：只测试 0-3 秒钩子的表达方式，3 秒后的镜头和口播保持一致。；A 版：产品导览型：点名产品并邀请观众观察环绕轮廓。；B 版：结果承诺型：先说“从天亮前到高山强光都不用换镜片”，并同步展示暗到亮的连续对比。；成功信号：先比较 3 秒观看率与 15 秒留存，再看落地页点击率；若 B 同时抬高前段留存和点击，下一轮把真实性能测试固定为主钩子。</p>
+              </div>
+            </div>
+          </section>
+        
+                  </div>
+                </div>
+              </div>
+            </section>
+            
+            <section class="detail-workspace" id="sample-1823099378664045">
+              <div class="workspace-head">
+                <div>
+                  <div class="workspace-kicker">选中视频</div>
+                  <h3>Saolar</h3>
+                  <p>骑行者先讲道路风险，再以真实佩戴证言堆叠轻量、变色、防雾和头盔舒适；共鸣强但产品出现偏晚。</p>
+                </div>
+                <div class="workspace-badges">
+                  <span class="badge">S｜高相似 UGC</span>
+                  <span class="badge alt">高相似｜新卖家</span>
+                </div>
+              </div>
+
+              <div class="workspace-grid">
+                <div class="media-panel">
+                  <div class="video-shell"><video controls preload="metadata" poster="by_ad/1823099378664045/keyframes/k01.jpg" src="by_ad/1823099378664045/ad.mp4"></video></div>
+                  <div class="media-meta">
+                    <span>时长 45.07s</span>
+                    <span>存活 42 天</span>
+                    <span>Hook 骑行道路安全冲突</span>
+                    <span>CTA 访问官网</span>
+                  </div>
+                  <div class="actions">
+                    <a href="https://www.facebook.com/ads/library/?id=1823099378664045" target="_blank" rel="noopener">广告库</a>
+                    <a href="by_ad/1823099378664045/ad.mp4" target="_blank" rel="noopener">视频源</a>
+                    <a href="https://www.saolar.com" target="_blank" rel="noopener">落地页</a>
+                  </div>
+                </div>
+
+                <div class="detail-panel">
+                  <div class="tab-bar">
+                    <button class="tab is-active" type="button" data-tab="why">为什么它能打</button>
+                    <button class="tab" type="button" data-tab="how">具体怎么拍的</button>
+                    <button class="tab" type="button" data-tab="remake">我们怎么复刻</button>
+                  </div>
+                  <div class="tab-shell">
+                    
+          <section class="tab-panel is-active" data-tab-panel="why">
+            <div class="spotlight">
+              <span class="spotlight-label">这条为什么值得看</span>
+              <p>骑行者先讲道路风险，再以真实佩戴证言堆叠轻量、变色、防雾和头盔舒适；共鸣强但产品出现偏晚。</p>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>Transcript Source</h4>
+                <p>本地 ad.mp4 音轨的 Whisper multilingual base 英文转写（transcript.txt、transcript.srt、transcript.json）；口播连续覆盖 00:00-00:42.08，关键帧仅用于核对同期画面与尾卡。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Teardown Mode</h4>
+                <p>spoken-audio-primary</p>
+              </div>
+              <div class="detail-card">
+                <h4>为什么它能打</h4>
+                <p>它没有从眼镜参数起手，而是先说出骑行者与大型车辆共路时的真实恐惧；同一时刻画面中的车流让这份情绪不是空喊口号。；产品始终戴在讲述者脸上，头盔、眼镜和 Saolar 骑行服长期同框，品牌像骑行者自己的装备选择，而不是后期硬插入。；话术从宏观安全转到重量、光线、防雾和头盔压迫等日常摩擦点，能把情绪共鸣快速翻译成多个实用购买理由。；低预期购买、反高价大牌和个人五星评价形成同一条普通用户发现好物的叙事，弱化传统品牌自夸感。；42 天仍在投放只能说明素材具备继续运行的信号；在缺少投放指标时，以上机制是基于音画证据的可检验解释，不代表已证明因果。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Hook 判断</h4>
+                <p>窗口：00:00-00:03：口播直接抛出骑行者与重型 SUV 近距离共路、缺少保护的危险感；画面同步是正在道路上骑行的男性自拍，后方车辆进入景深，顶部黄色屏幕标题放大道路归属冲突。；打断方式：痛点冲突 + 身份立场 + 真实场景风险；停留理由：它先激活骑行人对被车辆挤压、被忽视的共同经历；车流、运动中的人脸和带情绪的表达同时出现，冷受众无需先理解产品就能判断内容与自己相关。；风险：冲突陈述持续到约 17.44 秒才转向产品，且黄色标题长期不变；容易吸来道路争议注意力，却在进入商品前流失只想快速看解决方案的人。</p>
+              </div>
+              <div class="detail-card">
+                <h4>结构判断</h4>
+                <p>广告先用道路安全冲突抓住骑行者身份，再把不可控的司机行为转成可控的装备选择；随后以低预期购买经历进入产品，依次堆叠轻量、变色、多场景、防雾和头盔舒适五个利益，最后用反大牌比较、个人五星评价与官网尾卡完成行动。注意力与共鸣很强，理解和相信主要靠连续真实佩戴，但可视化产品验证不足，价格或风险逆转也缺席。</p>
+              </div>
+              <div class="detail-card">
+                <h4>说服机制</h4>
+                <ul class="mini-list"><li>机制：群体痛点与身份站队；证据：前 17.44 秒都围绕骑行者被车辆忽视和安全距离展开，公路车流与情绪化口播同步。；转化作用：先让目标骑行人感到被理解，再把品牌放进同一阵营，降低硬广戒备。</li><li>机制：低预期反转式证言；证据：产品首次进入时，讲述者先承认原本没抱太大期待，再给出轻量等连续正面体验。；转化作用：把卖点包装成使用后的发现，而非品牌预设的宣传词，增强 UGC 口吻。</li><li>机制：高密度摩擦点映射；证据：约 18-39 秒依次覆盖重量、光线适应、公路与山地、防雾、头盔压迫五类骑行问题。；转化作用：用多个具体使用障碍扩大命中面，让不同需求的骑行者都能找到购买理由。</li><li>机制：反大牌价值对比；证据：结尾把太阳穴舒适与高价知名品牌作泛化对比，并用个人五星结论收束。；转化作用：不报价格也能建立更聪明的替代选择印象，但缺少直接价格或同场对比，证据强度有限。</li></ul>
+              </div>
+              <div class="detail-card">
+                <h4>Offer 结构</h4>
+                <p>这是单一骑行眼镜的直接购买诉求：信任栈由真实骑行者在用、低预期后的正面体验、泛化竞品比较和个人五星评价组成；片中没有可见或可听的价格、折扣、保证、评论数量、配送承诺。最后三秒以品牌标识、官网和立即行动型屏幕提示硬收口，属于证言驱动而非优惠驱动。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="how">
+            <div class="detail-card detail-wide"><h4>关键帧证据</h4><p>首帧主体：戴头盔和 Saolar 眼镜的骑行者正对镜头，后方道路与车辆清楚进入画面。；可见证明：画面确实证明产品能在公路骑行和头盔搭配中持续佩戴，也提供真实车流语境；未直接证明变色速度、山地适用、防雾效果或太阳穴减压。；视听对齐：安全口播与道路车流高度对齐，舒适与头盔兼容也能从持续佩戴得到弱支持；进入功能卖点后，画面仍停留在同一公路自拍，无法逐项兑现口播证据。</p><div class="keyframe-strip"><img src="by_ad/1823099378664045/contact_sheet.jpg" alt="keyframe contact sheet" /></div><ul class="mini-list"><li>00:00-00:05.76｜9:16 骑行自拍，人物戴头盔和大镜面眼镜，公路与车辆在后方移动；顶部黄色屏幕标题表达 SUV 司机占路的冲突立场。</li><li>00:05.76-00:11.52｜同一连续骑行镜头，车辆位置和道路背景自然变化，屏幕标题保持不变。</li><li>00:11.52-00:17.44｜仍是移动自拍；Saolar 骑行服与佩戴中的眼镜持续可见，没有单独的产品特写或新屏幕字。</li><li>00:17.44-00:23.92｜镜头继续贴近骑行者，眼镜始终处于真实佩戴状态，镜面和品牌骑行服清楚可见。</li><li>00:23.92-00:28.32｜运动中的近景继续突出镜框覆盖、镜片反光与头盔搭配，但没有展示明暗切换前后。</li><li>00:28.32-00:34.56｜公路骑行实景能支持公路用途，脸部和镜片保持清晰；未出现山地素材、爬坡标识或防雾对照。</li></ul></div>
+            <div class="detail-card detail-wide">
+              <h4>口播事实时间轴</h4>
+              <p>口播事实仅来自本地音轨转写；黄色屏幕标题和结尾购买提示均按画面信息处理，没有冒充语音。转写整体清晰，唯一需要校正的是品牌词拼写。</p><div class="table-wrap"><table><thead><tr><th>时间</th><th>转写可信度</th><th>原文</th><th>口播事实摘要</th><th>证据说明</th></tr></thead><tbody><tr><td>00:00-00:05.76</td><td>clear</td><td>We&#x27;re out here brushing past two ton SUVs on a bike with zero protection and some drivers</td><td>骑行者说，骑车时会与约两吨重的 SUV 擦身而过，而自己几乎没有防护。</td><td>来自本地 SRT 第 1 段；未采用屏幕标题作为口播。</td></tr><tr><td>00:05.76-00:11.52</td><td>clear</td><td>still act like we don&#x27;t even exist. One meter of space isn&#x27;t a luxury. It&#x27;s our lives.</td><td>他批评部分司机忽视骑行者，并强调一米安全间距关乎生命，不是奢侈要求。</td><td>来自本地 SRT 第 2 段。</td></tr><tr><td>00:11.52-00:17.44</td><td>clear</td><td>The road doesn&#x27;t belong only to your tanks. So yeah, at least ride with gear that actually makes life</td><td>他继续表达道路不只属于大型车辆，随后把话题转向能让骑行更轻松的装备。</td><td>来自本地 SRT 第 3 段。</td></tr><tr><td>00:17.44-00:23.92</td><td>clear</td><td>easier. I bought a pair of solar sunglasses. Honestly, I wasn&#x27;t expecting much. Insanely lightweight,</td><td>他称自己买了一副 Saolar 骑行眼镜，原本期待不高，实际首先感到重量非常轻。</td><td>来自本地 SRT 第 4 段；转写把品牌音写作 solar，画面中的服装与尾卡清楚显示 SAOLAR，因此仅校正品牌拼写。</td></tr><tr><td>00:23.92-00:28.32</td><td>clear</td><td>feels like you&#x27;re not even wearing glasses. The photochromatic lenses worked ridiculously well,</td><td>他形容佩戴感接近无感，并称变色镜片的表现超出预期。</td><td>来自本地 SRT 第 5 段。</td></tr><tr><td>00:28.32-00:34.56</td><td>clear</td><td>both on the road and on MTB ride. And finally, zero fog, even during hard climbs. And for once,</td><td>他称眼镜在公路和山地骑行都适用，且在高强度爬坡时也没有起雾。</td><td>来自本地 SRT 第 6 段；这是口播体验陈述，画面没有独立的防雾对照实验。</td></tr><tr><td>00:34.56-00:39.20</td><td>clear</td><td>a pair that doesn&#x27;t crush your temples under a helmet, unlike some overpriced big name brands,</td><td>他表示这副眼镜戴在头盔下不会压迫太阳穴，并拿它与价格更高的知名品牌作泛化比较。</td><td>来自本地 SRT 第 7 段；未点名具体竞品。</td></tr><tr><td>00:39.20-00:42.08</td><td>clear</td><td>everybody worships. Easy five stars.</td><td>他以明确的五星评价结束个人推荐。</td><td>来自本地 SRT 第 8 段；这是讲述者自评，不等同于平台评分或评论聚合证据。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-card detail-wide"><h4>完整口播原文</h4><pre class="transcript-full">We&#x27;re out here brushing past two ton SUVs on a bike with zero protection and some drivers
+ still act like we don&#x27;t even exist. One meter of space isn&#x27;t a luxury. It&#x27;s our lives.
+ The road doesn&#x27;t belong only to your tanks. So yeah, at least ride with gear that actually makes life
+ easier. I bought a pair of solar sunglasses. Honestly, I wasn&#x27;t expecting much. Insanely lightweight,
+ feels like you&#x27;re not even wearing glasses. The photochromatic lenses worked ridiculously well,
+ both on the road and on MTB ride. And finally, zero fog, even during hard climbs. And for once,
+ a pair that doesn&#x27;t crush your temples under a helmet, unlike some overpriced big name brands,
+ everybody worships. Easy five stars.</pre></div>
+            <div class="detail-card detail-wide">
+              <h4>时间轴拉片</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>功能段</th><th>内容</th><th>英文脚本（音轨优先）</th><th>为什么重要</th></tr></thead><tbody><tr><td>00:00-00:05.76</td><td>钩子</td><td>口播：骑行者描述自己在缺乏保护的情况下与重型 SUV 擦身而过。｜画面：9:16 骑行自拍，人物戴头盔和大镜面眼镜，公路与车辆在后方移动；顶部黄色屏幕标题表达 SUV 司机占路的冲突立场。</td><td>We&#x27;re out here brushing past two ton SUVs on a bike with zero protection and some drivers</td><td>口播风险与真实车流同拍，把抽象安全焦虑变成即时、可感的个人处境。</td></tr><tr><td>00:05.76-00:11.52</td><td>问题</td><td>口播：他批评部分司机忽略骑行者，并把一米间距定义为生命安全问题。｜画面：同一连续骑行镜头，车辆位置和道路背景自然变化，屏幕标题保持不变。</td><td>still act like we don&#x27;t even exist. One meter of space isn&#x27;t a luxury. It&#x27;s our lives.</td><td>将情绪冲突升级为具体安全尺度，强化骑行人群的共同身份，但视觉信息开始重复。</td></tr><tr><td>00:11.52-00:17.44</td><td>转场</td><td>口播：他强调道路并非大型车辆专属，并提出至少应使用能让骑行更轻松的装备。｜画面：仍是移动自拍；Saolar 骑行服与佩戴中的眼镜持续可见，没有单独的产品特写或新屏幕字。</td><td>The road doesn&#x27;t belong only to your tanks. So yeah, at least ride with gear that actually makes life</td><td>话术从公共冲突转到个人可控方案，为商品进入搭桥；桥段偏长，产品利益尚未兑现。</td></tr><tr><td>00:17.44-00:23.92</td><td>产品揭示</td><td>口播：他说明自己购买了 Saolar 眼镜，原本期待不高，实际觉得非常轻。｜画面：镜头继续贴近骑行者，眼镜始终处于真实佩戴状态，镜面和品牌骑行服清楚可见。</td><td>easier. I bought a pair of solar sunglasses. Honestly, I wasn&#x27;t expecting much. Insanely lightweight,</td><td>低预期起手让推荐更像使用后的意外发现；真实佩戴场景为轻量体验提供情境可信度。</td></tr><tr><td>00:23.92-00:28.32</td><td>利益</td><td>口播：他先说佩戴接近无感，再肯定变色镜片表现。｜画面：运动中的近景继续突出镜框覆盖、镜片反光与头盔搭配，但没有展示明暗切换前后。</td><td>feels like you&#x27;re not even wearing glasses. The photochromatic lenses worked ridiculously well,</td><td>两项核心利益快速连发，回答舒适度与光线适应问题；变色效果仍主要依赖口头证言。</td></tr><tr><td>00:28.32-00:34.56</td><td>场景证明</td><td>口播：他扩展到公路和山地两种使用场景，并声称高强度爬坡也不起雾。｜画面：公路骑行实景能支持公路用途，脸部和镜片保持清晰；未出现山地素材、爬坡标识或防雾对照。</td><td>both on the road and on MTB ride. And finally, zero fog, even during hard climbs. And for once,</td><td>话术把单一产品扩成多场景解决方案，但只有公路使用获得画面验证，另外两项属于未展示的体验主张。</td></tr><tr><td>00:34.56-00:42.08</td><td>比较与背书</td><td>口播：他称头盔下不会压太阳穴，泛化对比高价大牌，最后给出五星评价。｜画面：取景进一步靠近面部，头盔、镜腿区域和眼镜同时在画面内；黄色冲突标题仍未切换。</td><td>a pair that doesn&#x27;t crush your temples under a helmet, unlike some overpriced big name brands, everybody worships. Easy five stars.</td><td>用头盔兼容这一细分摩擦点完成利益栈，再以反大牌立场和个人高评价降低价格品牌崇拜。</td></tr><tr><td>00:42.08-00:45.07</td><td>行动</td><td>口播：无可确认的新增口播。｜画面：黑底 Saolar 标识、购买行动提示和官网地址组成静态尾卡。</td><td></td><td>把前面的个人推荐转成明确访问动作；没有价格、折扣或保证信息，行动理由主要依赖此前的体验证言。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>视觉工程</h4>
+                <p>画幅：360×640 的 9:16 竖屏，主体段为一条连续骑行自拍视频，约 42 秒切黑底品牌尾卡。；首帧主体：戴头盔和 Saolar 眼镜的骑行者正对镜头，后方道路与车辆清楚进入画面。；镜头模式：运动中 UGC 自拍/安装式跟拍感；没有常规分镜切换，靠车流、道路位移、表情和取景距离自然变化维持动态。；刷新节奏：背景几乎持续运动，但叙事层面的视觉刷新很低；主体画面约 42 秒不切，只有末尾尾卡形成一次明显场景刷新。；景别组合：以中近景到紧面部近景为主；眼镜、头盔、脸和品牌骑行服长期同框，没有手持产品、镜腿或镜片机制特写。；文字密度：主体段顶部只有一条高对比黄色屏幕标题，文字密度不高但全程不随卖点更新；末尾是标识、行动提示和网址。；可见证明：画面确实证明产品能在公路骑行和头盔搭配中持续佩戴，也提供真实车流语境；未直接证明变色速度、山地适用、防雾效果或太阳穴减压。；视听对齐：安全口播与道路车流高度对齐，舒适与头盔兼容也能从持续佩戴得到弱支持；进入功能卖点后，画面仍停留在同一公路自拍，无法逐项兑现口播证据。</p>
+              </div>
+              <div class="detail-card">
+                <h4>留存假设</h4>
+                <p>前 3 秒的道路危险与车流实景可能带来较强停留，尤其对有相同被挤压经历的骑行者。；约 11.52-17.44 秒仍在重复道路立场，且画面与屏幕标题没有信息升级，最可能形成第一次明显流失。；17.44 秒后产品突然进入，24-39 秒连续给出多项具体利益，可能承接仍在观看的高意向骑行受众。；42 秒静态尾卡能完成品牌与网址记忆，但缺少新优惠或风险逆转，不太可能单独挽回已衰减的注意力。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="remake">
+            <div class="action-grid">
+              <div class="action-card steal">
+                <span class="action-label">值得借</span>
+                <p>保留“目标人群的高情绪共同经历 → 真实使用中的解决方案 → 多个具体摩擦点”的链路，并让产品从第一帧就自然佩戴在人物身上。</p>
+              </div>
+              <div class="action-card avoid">
+                <span class="action-label">不要照抄</span>
+                <p>不要复制长达约 17 秒的单一抱怨和几乎不变的顶部标题；也不要只靠口播声称变色、防雾等性能而不给对应对照画面。</p>
+              </div>
+              <div class="action-card recipe">
+                <span class="action-label">给视频制作的需求单</span>
+                <div class="brief-block"><div class="brief-section"><h5>拍摄目标</h5><p>在保留骑行者身份冲突和真实道路质感的同时，把产品首次口播提前到 7 秒内，并为轻量、变色、防雾、头盔兼容分别补齐视觉证据，让素材同时获得停留与点击理由。</p></div><div class="brief-section"><h5>脚本要求</h5><ul class="mini-list"><li>00:00-00:03：用一句第一人称骑行风险或被忽视经历开场，语气直接，但不复刻原广告措辞。</li><li>00:03-00:07：把道路问题立刻桥接到自己能控制的装备选择，并说出 Saolar 产品名。</li><li>00:07-00:13：用“原本期待一般、实际改变看法”的真实购买经历引出第一项轻量感受。</li><li>00:13-00:31：依次讲变色、防雾和头盔兼容，每项只讲一个清楚结果，并与同秒测试画面对齐；所有性能表述需由品牌确认可用。</li><li>00:31-00:38：给出一项不点名竞品的价值比较和一句简短个人结论，避免把主观体验包装成实验结论。</li><li>00:38-00:45：说清适合谁、下一步去哪里购买；若品牌有真实价格、保证或配送优势，只选择一项加入收口。</li></ul></div><div class="brief-section"><h5>分镜要求</h5><ul class="mini-list"><li>镜头 1｜0-3 秒：封闭或受控道路上，用固定胸挂/车载运动相机拍骑行者与远处车辆同框；人物看向镜头说风险钩子，禁止手持手机在车流中拍摄。</li><li>镜头 2｜3-7 秒：保持骑行动势，切更近面部角度，眼镜与头盔清楚同框；屏幕字从痛点改为产品桥接，不再长期保留同一句标题。</li><li>镜头 3｜7-13 秒：静止安全场地拍人物拿起眼镜和上脸动作，用手掌或电子秤作轻量视觉辅助，品牌标识清晰但不过度挡脸。</li><li>镜头 4｜13-20 秒：同一固定机位拍室内到室外或遮光到强光的连续镜片变化，标注真实经过时间，避免用调色伪造变色。</li><li>镜头 5｜20-27 秒：在可控爬坡/骑行后立即拍镜片近景，展示视野清晰；若不能形成可靠防雾证据，就改为一般通风体验，不做绝对化承诺。</li><li>镜头 6｜27-34 秒：拍头盔、镜腿和太阳穴的侧面特写，再切人物点头确认长时佩戴感，画面直接对应舒适口播。</li><li>镜头 7｜34-45 秒：回到骑行中近景给出价值结论，最后 3 秒切品牌尾卡；尾卡放标识、官网、单一 CTA 和一项经确认的信任/优惠信息。</li></ul></div><div class="brief-section"><h5>素材要求</h5><ul class="mini-list"><li>Saolar 眼镜至少两副、常用骑行头盔、品牌骑行服和完整自行车装备。</li><li>封闭或低风险可控骑行路线、固定式运动相机/胸挂/车把支架，以及现场安全协助人员。</li><li>室内外或可控明暗环境、镜片微距拍摄设备、可选电子秤，用于可见的产品测试素材。</li><li>品牌透明底标识、官网地址、产品包装图和 9:16 尾卡设计源文件。</li><li>经品牌审核的功能声明、价格、保证、配送和优惠信息；没有证据的字段不得加入脚本。</li><li>每个测试镜头的未调色原片和拍摄条件记录，便于审核变色与防雾类表现。</li></ul></div><div class="brief-section"><h5>剪辑要求</h5><ul class="mini-list"><li>成片 9:16、40-45 秒；前 7 秒至少完成痛点、产品名和一次构图刷新，之后每 2-3 秒通过切镜、裁切或证据画面刷新信息。</li><li>口播全程烧录中文字幕/目标市场字幕，字幕与屏幕卖点分层；字幕放下方安全区，卖点标签放上方安全区，避免遮挡眼镜和车流。</li><li>痛点段只保留一条短高对比标题；进入卖点后标题必须随轻量、变色、防雾、头盔兼容逐项更新。</li><li>保留道路环境声作为真实感底层，口播优先且降噪清楚；切卖点时用轻微声音提示，不使用复杂转场。</li><li>功能测试只做直切或并列对照，不用改变镜片颜色的后期滤镜；对主观体验添加适度措辞，避免绝对化。</li><li>尾卡持续约 3 秒，标识、官网、CTA 与可核实信任点一次看清；所有文字保持移动端安全边距。</li></ul></div></div>
+              </div>
+              <div class="action-card test">
+                <span class="action-label">下一步测试</span>
+                <p>变量：产品首次口播出现时间；对照：保留约 17 秒道路冲突后再介绍产品。；变量版：保留同类 0-3 秒冲突钩子，但在第 7 秒前说出品牌与核心轻量利益。；保持一致：同一人物、道路素材、卖点顺序、尾卡和投放受众。；成功指标：同时比较 3 秒停留率、15 秒观看率和落地页点击率；若短版本点击提升且 3 秒停留无明显下降，则采用更早产品转场。</p>
+              </div>
+            </div>
+          </section>
+        
+                  </div>
+                </div>
+              </div>
+            </section>
+            
+            <section class="detail-workspace" id="sample-2220596232095338">
+              <div class="workspace-head">
+                <div>
+                  <div class="workspace-kicker">选中视频</div>
+                  <h3>Thegiftnorth</h3>
+                  <p>原生工作场景和低价口吻能拉近距离，但重复说便宜、品牌不一致与弱证明使其更适合作为反例。</p>
+                </div>
+                <div class="workspace-badges">
+                  <span class="badge">C｜低价 UGC 反例</span>
+                  <span class="badge alt">中相似｜机制参考</span>
+                </div>
+              </div>
+
+              <div class="workspace-grid">
+                <div class="media-panel">
+                  <div class="video-shell"><video controls preload="metadata" poster="by_ad/2220596232095338/keyframes/k01.jpg" src="by_ad/2220596232095338/ad.mp4"></video></div>
+                  <div class="media-meta">
+                    <span>时长 64.046s</span>
+                    <span>存活 65 天</span>
+                    <span>Hook 朋友式捡漏低价</span>
+                    <span>CTA 点击链接</span>
+                  </div>
+                  <div class="actions">
+                    <a href="https://www.facebook.com/ads/library/?id=2220596232095338" target="_blank" rel="noopener">广告库</a>
+                    <a href="by_ad/2220596232095338/ad.mp4" target="_blank" rel="noopener">视频源</a>
+                    <a href="https://thegiftnorth.com/products/z87-photochromic-polarized-safety-glasses-y2k-oversized-uv400-aviator-sunglasses-%F0%9F%95%B6%EF%B8%8F" target="_blank" rel="noopener">落地页</a>
+                  </div>
+                </div>
+
+                <div class="detail-panel">
+                  <div class="tab-bar">
+                    <button class="tab is-active" type="button" data-tab="why">为什么它能打</button>
+                    <button class="tab" type="button" data-tab="how">具体怎么拍的</button>
+                    <button class="tab" type="button" data-tab="remake">我们怎么复刻</button>
+                  </div>
+                  <div class="tab-shell">
+                    
+          <section class="tab-panel is-active" data-tab-panel="why">
+            <div class="spotlight">
+              <span class="spotlight-label">这条为什么值得看</span>
+              <p>原生工作场景和低价口吻能拉近距离，但重复说便宜、品牌不一致与弱证明使其更适合作为反例。</p>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>Transcript Source</h4>
+                <p>本地 ad.mp4 的英文音轨经 multilingual Whisper base 转录，依据 transcript.json、transcript.srt 与 transcript.txt；再用 contact_sheet.jpg 和 keyframes/k01-k08.jpg 做同期视觉复核。未使用广告正文或落地页文案补写口播。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Teardown Mode</h4>
+                <p>spoken-audio-primary</p>
+              </div>
+              <div class="detail-card">
+                <h4>为什么它能打</h4>
+                <p>口播的原生感与画面中的户外工作环境一致，观众更容易把它理解为同类人的临场推荐，而不是精修品牌片。；低价钩子出现时产品已贴近镜头，价格好奇不是空喊；观众立即知道自己将评估的具体物件。；脚本没有停在“photochromic”名词，而是把它翻译成太阳下变深、傍晚变清、整天不用换镜的连续使用逻辑。；关键视觉动作与口播阶段基本同步：讲机制时看镜片，讲工作时戴上，讲成交时拿产品和包装贴镜，因此单一机位也能维持信息推进。；65 天仍在投说明其结构至少值得作为中等相似度参考；不过实际效果归因仍需平台数据，不能由存活时长单独证明。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Hook 判断</h4>
+                <p>窗口：0-3s：创作者贴近镜头直视观众，把透明包覆式眼镜举到前景，口播用“来看这个，兄弟”式搭话并立即强调便宜；画面同时存在固定卖点屏幕字。；打断方式：原生 UGC 搭话 + 产品贴镜 + 极低价断言；停留理由：人脸与产品同时占据近景，像熟人分享捡漏；“便宜到离谱”的口播制造价格好奇，户外工作环境又快速暗示使用人群。；风险：钩子没有给出具体价格，也没有在前三秒展示镜片变色；固定屏幕字写 Heatwave，而广告品牌与落地页为 Thegiftnorth，品牌归属不一致可能在点击前后削弱信任。</p>
+              </div>
+              <div class="detail-card">
+                <h4>结构判断</h4>
+                <p>先以熟人式搭话和“便宜到离谱”抢注意，再解释光致变色机制，用自己高价买过类似款建立价值锚，随后把功能落到户外工作从白天到傍晚无需换镜的便利；后段叠加颜色选择、Z87 与偏光主张，最后用链接指令和个人信用强行收口。注意、理解、场景化与行动四步完整，但实际变色、偏光、认证及具体价格的证据层偏弱。</p>
+              </div>
+              <div class="detail-card">
+                <h4>说服机制</h4>
+                <ul class="mini-list"><li>机制：高频价格锚定；证据：口播多次重复“非常便宜”，并以自己曾高价购买类似款、别处找不到同价做对比。；作用：在没有直接报价格时仍持续放大捡漏预期，主要承担点击驱动。</li><li>机制：功能转生活收益；证据：先讲见光变深、暗处变清，再具体说到傍晚下班不用换眼镜。；作用：把技术名词变成一天只戴一副的省事结果，降低普通用户理解门槛。</li><li>机制：场景与身份认同；证据：户外工作环境、包覆式眼镜、随口称呼“bro”和未经精修的一镜式表达共同形成工友推荐感。；作用：让内容更像同类人真实分享而非品牌广告，缩短冷受众心理距离。</li><li>机制：个人背书替代正式证据；证据：讲述者称自己拥有类似款，结尾以个人信用担保最低价；画面始终持有实物。；作用：能增加情绪可信度，但无法替代变色测试、偏光测试、Z87 标记和具体优惠信息。</li></ul>
+              </div>
+              <div class="detail-card">
+                <h4>Offer 结构</h4>
+                <p>产品与卖法：单品直链成交；价格表达：只用“极便宜”和同类高价做相对锚定，没有出现具体售价、折扣幅度或截止时间。；信任堆叠：个人使用经历、实物持续入镜、口头 Z87/偏光主张与个人信用担保；未见保证、退换、配送、评价或认证细节。；CTA：硬点击收口：多次要求去链接查看，并用“别处没有同价”强化即时行动。；转化风险：画面品牌词 Heatwave 与提供的 Thegiftnorth 广告/落地页品牌不一致，且链接前缺少确切价格和硬证明，可能造成点击后的信任落差。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="how">
+            <div class="detail-card detail-wide"><h4>关键帧证据</h4><p>首帧主体：人脸直视镜头，透明包覆式眼镜被举到最近前景，产品先于复杂叙事进入视线。；可见证明：可见实物、透明镜片、包覆面积、上脸效果与包装；关键帧未形成可核验的明暗变色前后对照、偏光测试或 Z87 标记特写。；视听对齐：讲机制时镜片持续近景，讲工作使用时完成佩戴，讲价格与点击时把产品和包装反复推近；视觉能承接口播主题，但没有完成口播主张的验证闭环。</p><div class="keyframe-strip"><img src="by_ad/2220596232095338/contact_sheet.jpg" alt="keyframe contact sheet" /></div><ul class="mini-list"><li>0.0-6.6s｜户外工作场景中，创作者贴近固定机位，把透明包覆式眼镜举到镜头前。屏幕字固定显示 Heatwave、Polarized and z87+、The price is insane cheap；这些是屏幕信息，不是本段口播转写。</li><li>6.6-18.7s｜创作者持续把镜片正面和侧面靠近镜头、转动展示，在自然光下让观众看镜片状态。</li><li>18.7-30.1s｜产品与黑色包装同时入镜，随后创作者把眼镜戴上，让包覆面积和上脸效果可见。</li><li>30.1-39.6s｜创作者戴着眼镜正对镜头，再取下或移近展示，户外背景保持一致。</li><li>39.6-51.2s｜创作者继续将眼镜和包装交替推近镜头，固定屏幕字持续承接属性与低价信息。</li><li>51.2-64.0s｜人脸、眼镜与包装保持近景，手指和产品朝镜头形成持续指向；没有独立价格卡或品牌统一的结束页。</li></ul></div>
+            <div class="detail-card detail-wide">
+              <h4>口播事实时间轴</h4>
+              <p>口播从开场到结尾连续可用，主线为低价钩子、光致变色机制、工作场景便利和链接成交。少量词级误识别不影响结构判断；屏幕上的 Heatwave、Polarized and z87+、The price is insane cheap 仅作为视觉证据，不计入口播。</p><div class="table-wrap"><table><thead><tr><th>时间</th><th>转写可信度</th><th>原文</th><th>口播事实摘要</th><th>证据说明</th></tr></thead><tbody><tr><td>0.0-6.6s</td><td>partial</td><td>Check this out bro. These are cheap. I mean dirt cheap heat wave. These are the photo chromic. They change with the sun comes out. They tint on their own. It&#x27;s not even</td><td>先让观众看这副眼镜，反复强调价格非常低，并提到 Heatwave。</td><td>开场语义清楚，但转录把“dirt cheap”和 Heatwave 连在同一句，词界略有歧义。</td></tr><tr><td>6.6-12.2s</td><td>clear</td><td>chromic. They change with the sun comes out. They tint on their own. It&#x27;s not even</td><td>称镜片为光致变色，太阳出来时会自动变深。</td><td></td></tr><tr><td>12.2-18.7s</td><td>clear</td><td>sunny and they&#x27;re don&#x27;t it right now. I have a set. I paid a lot of money for just like them. These I mean cheap go look. They got different colors you can choose</td><td>称当时天气并不很晴，镜片也已在变化；自己有一副类似款，而且买得很贵。</td><td></td></tr><tr><td>18.7-24.5s</td><td>clear</td><td>like them. These I mean cheap go look. They got different colors you can choose them too. But I like these to wear it work because when the sun&#x27;s out they</td><td>再次强调这副便宜，并说链接里还有不同颜色可选。</td><td></td></tr><tr><td>24.5-30.1s</td><td>clear</td><td>them too. But I like these to wear it work because when the sun&#x27;s out they tint. When the sun&#x27;s down they turn back clear so when it gets dark in the</td><td>说自己喜欢工作时戴，因为太阳出来后镜片会变深。</td><td></td></tr><tr><td>30.1-35.1s</td><td>clear</td><td>tint. When the sun&#x27;s down they turn back clear so when it gets dark in the evenings you&#x27;re almost off work. You don&#x27;t got to switch glasses you can still</td><td>称太阳落下后镜片会恢复透明。</td><td></td></tr><tr><td>35.1-39.6s</td><td>clear</td><td>evenings you&#x27;re almost off work. You don&#x27;t got to switch glasses you can still</td><td>把功能落到傍晚下班场景：光线变暗时不用换眼镜，仍可继续佩戴。</td><td></td></tr><tr><td>39.6-45.7s</td><td>clear</td><td>wear them. And if you don&#x27;t believe me click that link dude. I&#x27;m talking cheap</td><td>让不相信价格的人点击链接查看，并再次强调非常便宜。</td><td></td></tr><tr><td>45.7-51.2s</td><td>clear</td><td>wear them. And if you don&#x27;t believe me click that link dude. I&#x27;m talking cheap dirt cheap Z87 Polarized. I don&#x27;t know how they&#x27;re doing it. I don&#x27;t know where</td><td>称产品具备 Z87 与偏光属性，并表示自己也不明白商家如何做到这种价格。</td><td></td></tr><tr><td>51.2-64.0s</td><td>clear</td><td>they get them. I don&#x27;t have a clue but I know you 100% will not get a pair of these anywhere else for the price that you can get them in this link right here. I put that on everything.</td><td>断言别处买不到同价产品，只有所指链接能拿到这个价格，最后以个人信用强化承诺。</td><td>转录尾标略超过视频时长，此处按 64.046 秒成片时长截断。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-card detail-wide"><h4>完整口播原文</h4><pre class="transcript-full">Check this out bro. These are cheap. I mean dirt cheap heat wave. These are the photo
+ chromic. They change with the sun comes out. They tint on their own. It&#x27;s not even
+ sunny and they&#x27;re don&#x27;t it right now. I have a set. I paid a lot of money for just
+ like them. These I mean cheap go look. They got different colors you can choose
+ them too. But I like these to wear it work because when the sun&#x27;s out they
+ tint. When the sun&#x27;s down they turn back clear so when it gets dark in the
+ evenings you&#x27;re almost off work. You don&#x27;t got to switch glasses you can still
+ wear them. And if you don&#x27;t believe me click that link dude. I&#x27;m talking cheap
+ dirt cheap Z87 Polarized. I don&#x27;t know how they&#x27;re doing it. I don&#x27;t know where
+ they get them. I don&#x27;t have a clue but I know you 100% will not get a pair of
+ these anywhere else for the price that you can get them in this link right
+ here. I put that on everything.</pre></div>
+            <div class="detail-card detail-wide">
+              <h4>时间轴拉片</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>功能段</th><th>内容</th><th>英文脚本（音轨优先）</th><th>为什么重要</th></tr></thead><tbody><tr><td>0.0-6.6s</td><td>钩子</td><td>口播：直接招呼观众看产品，连续用“便宜、非常便宜”制造捡漏感，并提到 Heatwave。｜画面：户外工作场景中，创作者贴近固定机位，把透明包覆式眼镜举到镜头前。屏幕字固定显示 Heatwave、Polarized and z87+、The price is insane cheap；这些是屏幕信息，不是本段口播转写。</td><td>Check this out bro. These are cheap. I mean dirt cheap heat wave. These are the photo chromic. They change with the sun comes out. They tint on their own. It&#x27;s not even</td><td>一秒内同时交代人物、产品与价格冲突点，降低理解成本并打开“到底多便宜”的好奇缺口。</td></tr><tr><td>6.6-18.7s</td><td>机制</td><td>口播：解释光致变色：太阳出来会自动变深，并称当时即使不太晴也已经在变化；随后以自己高价买过类似款做比较。｜画面：创作者持续把镜片正面和侧面靠近镜头、转动展示，在自然光下让观众看镜片状态。</td><td>chromic. They change with the sun comes out. They tint on their own. It&#x27;s not even sunny and they&#x27;re don&#x27;t it right now. I have a set. I paid a lot of money for just like them. These I mean cheap go look. They got different colors you can choose</td><td>先解释功能机制，再用个人购买经历建立价格锚点；但关键帧只能证明实物被展示，不能独立证明变色过程。</td></tr><tr><td>18.7-30.1s</td><td>价值与场景</td><td>口播：再次强调低价，补充有不同颜色可选，并说明自己偏好工作时佩戴，因为见光会变深。｜画面：产品与黑色包装同时入镜，随后创作者把眼镜戴上，让包覆面积和上脸效果可见。</td><td>like them. These I mean cheap go look. They got different colors you can choose them too. But I like these to wear it work because when the sun&#x27;s out they tint. When the sun&#x27;s down they turn back clear so when it gets dark in the</td><td>把抽象功能转成“工作时戴”的具体选择，颜色选项扩大偏好覆盖，上脸动作也让产品从展示物变成使用物。</td></tr><tr><td>30.1-39.6s</td><td>问题—方案</td><td>口播：说明太阳落下后镜片会恢复透明，傍晚接近下班时不必更换眼镜，仍可继续戴。｜画面：创作者戴着眼镜正对镜头，再取下或移近展示，户外背景保持一致。</td><td>tint. When the sun&#x27;s down they turn back clear so when it gets dark in the evenings you&#x27;re almost off work. You don&#x27;t got to switch glasses you can still</td><td>“不用来回换镜”把光致变色转译成一天工作流程中的省事收益，是整条广告最具体的使用理由。</td></tr><tr><td>39.6-51.2s</td><td>行动与可信主张</td><td>口播：让不相信的人点击链接，再次强调极低价，并口头提出 Z87 与偏光属性；以“不知道他们怎么做到”反衬价格异常。｜画面：创作者继续将眼镜和包装交替推近镜头，固定屏幕字持续承接属性与低价信息。</td><td>wear them. And if you don&#x27;t believe me click that link dude. I&#x27;m talking cheap dirt cheap Z87 Polarized. I don&#x27;t know how they&#x27;re doing it. I don&#x27;t know where</td><td>把怀疑转成点击动作，同时用功能标签提高产品价值感；但画面没有展示认证标记特写或偏光测试，可信度主要依赖讲述者。</td></tr><tr><td>51.2-64.0s</td><td>强收口</td><td>口播：断言别处拿不到同样价格，强调链接是购买入口，并以个人信用担保收尾。｜画面：人脸、眼镜与包装保持近景，手指和产品朝镜头形成持续指向；没有独立价格卡或品牌统一的结束页。</td><td>they get them. I don&#x27;t have a clue but I know you 100% will not get a pair of these anywhere else for the price that you can get them in this link right here. I put that on everything.</td><td>连续的个人确定性为弱证据的低价主张补情绪力度，推动即时点击；缺少具体价格与信任信息则可能让后段重复感上升。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>视觉工程</h4>
+                <p>首帧主体：人脸直视镜头，透明包覆式眼镜被举到最近前景，产品先于复杂叙事进入视线。；镜头模式：360×640 竖屏、户外固定机位的原生 UGC 单人讲述；主要靠手持产品、包装和佩戴动作形成段落，而非频繁换场。；刷新节奏：背景与机位基本不变，约每 6-10 秒通过眼镜贴镜、正侧面旋转、戴上、取下、包装入镜产生一次意义刷新。；景别组合：人物中近景为底，穿插产品极近特写、手部入镜和佩戴后的脸部近景；没有宽景或独立测试台镜头。；文字密度：中高且全程固定：顶部品牌词、底部两条属性与低价屏幕字长期占据画面；易读但没有随口播阶段更新。；动作线索：举近、旋转镜架、戴上、取下、晃动包装，动作都围绕同一实物，强化“手上真有货”。；可见证明：可见实物、透明镜片、包覆面积、上脸效果与包装；关键帧未形成可核验的明暗变色前后对照、偏光测试或 Z87 标记特写。；视听对齐：讲机制时镜片持续近景，讲工作使用时完成佩戴，讲价格与点击时把产品和包装反复推近；视觉能承接口播主题，但没有完成口播主张的验证闭环。</p>
+              </div>
+              <div class="detail-card">
+                <h4>留存假设</h4>
+                <p>前段增益：近距离人脸搭话、产品贴镜和极低价断言可在前三秒获得停留，尤其对户外工作与安全眼镜人群有场景相关性。；可能流失点：18-30 秒多次重复便宜但没有报出价格，且未展示清晰的镜片变色对照，可能出现第一次明显流失。；中段承接：30-39.6 秒的“傍晚不用换镜”是最具体的新信息，可能重新支撑中段观看；结尾个人担保更偏向承接已被说服者。；可检验判断：若平台留存曲线在机制段下降，应优先把连续变色实测和具体价格前置，而不是继续增加口头形容词。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="remake">
+            <div class="action-grid">
+              <div class="action-card steal">
+                <span class="action-label">值得借</span>
+                <p>保留“朋友式低价开场 + 产品立刻贴镜 + 把光致变色翻译成从白天到傍晚不用换镜”的三段连接，这是本片最可复用的注意力与场景化机制。</p>
+              </div>
+              <div class="action-card avoid">
+                <span class="action-label">不要照抄</span>
+                <p>不要复制只靠反复说便宜、最低价和个人担保的后半段，也不要让屏幕品牌与落地页品牌不一致；未验证的最低价、偏光或安全认证主张都应删掉或补硬证据。</p>
+              </div>
+              <div class="action-card recipe">
+                <span class="action-label">给视频制作的需求单</span>
+                <div class="brief-block"><div class="brief-section"><h5>拍摄目标</h5><p>把原片的原生推荐感升级为可验证的“一副眼镜覆盖全天工作光线”成交素材，在不牺牲低成本 UGC 气质的前提下补齐功能证明、确切报价与品牌信任。</p></div><div class="brief-section"><h5>脚本要求</h5><ul class="mini-list"><li>0-3 秒只讲一个结果型钩子：把眼镜贴近镜头，说“一副从开工戴到收工，不用来回换”。</li><li>用一句白话解释机制：到阳光下镜片变深，回到阴影或室内逐渐变清；口播必须与现场实测同步。</li><li>明确工作痛点：普通深色镜片到傍晚太暗，透明镜片在强光下又刺眼，切换会打断工作。</li><li>在测试镜头上只说经资料核验的属性；Z87、偏光、UV400 等若无证明材料，不得作为确定性口播。</li><li>给出真实具体价格或折扣、可选颜色，并用可核验的对比口径替代“全网最低”“100%别处买不到”。</li><li>结尾明确产品名、购买动作及已确认的配送/退换信息，口播品牌必须与屏幕字和落地页一致。</li></ul></div><div class="brief-section"><h5>分镜要求</h5><ul class="mini-list"><li>0-3 秒：创作者在户外工作场景直视镜头，眼镜贴到镜头前，完成结果型钩子；首帧同时看清人脸与产品。</li><li>3-9 秒：固定曝光、固定机位拍同一副镜片从阴影进入阳光，镜片变化全程不断镜，角落加计时。</li><li>9-16 秒：从阳光回到阴影或室内，再拍一次逐渐变清的连续镜头，避免用调色或跳切伪造。</li><li>16-23 秒：创作者戴着眼镜完成一段真实户外工作动作，口播说明强光阶段的使用收益。</li><li>23-31 秒：傍晚或较暗环境继续佩戴，展示无需更换镜片的场景收益。</li><li>31-39 秒：拍可复现的偏光测试与镜架认证标记微距；仅在资料核验通过后保留相应字幕。</li><li>39-47 秒：桌面或手持展示颜色、包装、具体价格和折扣，屏幕信息随本段更新，不再全程固定三条字。</li><li>47-55 秒：人脸与产品同框收尾，出现 Thegiftnorth 一致品牌结束卡、明确按钮文案及已确认的配送/退换信任点。</li></ul></div><div class="brief-section"><h5>素材要求</h5><ul class="mini-list"><li>至少两副同型号眼镜及全部在售颜色，外观洁净且可拍近景。</li><li>可控的阳光/阴影或室内外动线、手机三脚架和可锁定曝光的拍摄设备。</li><li>偏光测试所需的可重复参照物，以及 Z87、UV400 等属性的供应商证明与镜架实拍标记。</li><li>真实售价、折扣、库存、配送时效、退换政策和对比价格依据，由客户在开拍前书面确认。</li><li>Thegiftnorth 品牌字标、产品正式名称、落地页截图、颜色图、包装图和统一 CTA 文案。</li></ul></div><div class="brief-section"><h5>剪辑要求</h5><ul class="mini-list"><li>交付 9:16、1080×1920、50-55 秒主版，并另导出 30 秒压缩版；首秒必须出现产品。</li><li>以单人原生 UGC 为底，每 3-5 秒通过近景、佩戴、实测或信息卡产生一次有意义的画面刷新。</li><li>英文烧录字幕逐句跟随真实口播，核心词不超过两种强调色，全部置于平台安全区。</li><li>明暗变色测试必须保留连续时间证据并锁定曝光；禁止用滤镜、调色渐变或跳切冒充功能。</li><li>具体价格、认证、偏光和退换信息只在对应证据画面出现，屏幕字不得超出客户已核验范围。</li><li>全片统一使用 Thegiftnorth 品牌，不出现 Heatwave 等来源不一致的品牌词；结尾卡至少停留 2 秒。</li></ul></div></div>
+              </div>
+              <div class="action-card test">
+                <span class="action-label">下一步测试</span>
+                <p>首轮只测试开场承诺：A 版用核验后的具体价格做价格型钩子，B 版用“一副从开工戴到收工”做便利型钩子；其余口播、实测、报价和 CTA 完全一致，对比 3 秒停留、25%播放、链接点击率与购买转化率。</p>
+              </div>
+            </div>
+          </section>
+        
+                  </div>
+                </div>
+              </div>
+            </section>
+            
+            <section class="detail-workspace" id="sample-2395528297610659">
+              <div class="workspace-head">
+                <div>
+                  <div class="workspace-kicker">选中视频</div>
+                  <h3>100Percent</h3>
+                  <p>3 秒高速运动蒙太奇只负责品牌记忆和氛围，不承担机制、信任或转化教育。</p>
+                </div>
+                <div class="workspace-badges">
+                  <span class="badge">C｜超短品牌记忆</span>
+                  <span class="badge alt">低相似｜成熟方法</span>
+                </div>
+              </div>
+
+              <div class="workspace-grid">
+                <div class="media-panel">
+                  <div class="video-shell"><video controls preload="metadata" poster="by_ad/2395528297610659/keyframes/k01.jpg" src="by_ad/2395528297610659/ad.mp4"></video></div>
+                  <div class="media-meta">
+                    <span>时长 3.136s</span>
+                    <span>存活 62 天</span>
+                    <span>Hook 高速运动蒙太奇</span>
+                    <span>CTA 品牌露出</span>
+                  </div>
+                  <div class="actions">
+                    <a href="https://www.facebook.com/ads/library/?id=2395528297610659" target="_blank" rel="noopener">广告库</a>
+                    <a href="by_ad/2395528297610659/ad.mp4" target="_blank" rel="noopener">视频源</a>
+                    <a href="https://www.100percent.com/pages/fdj-united-suez-x-100percent%C2%AE" target="_blank" rel="noopener">落地页</a>
+                  </div>
+                </div>
+
+                <div class="detail-panel">
+                  <div class="tab-bar">
+                    <button class="tab is-active" type="button" data-tab="why">为什么它能打</button>
+                    <button class="tab" type="button" data-tab="how">具体怎么拍的</button>
+                    <button class="tab" type="button" data-tab="remake">我们怎么复刻</button>
+                  </div>
+                  <div class="tab-shell">
+                    
+          <section class="tab-panel is-active" data-tab-panel="why">
+            <div class="spotlight">
+              <span class="spotlight-label">这条为什么值得看</span>
+              <p>3 秒高速运动蒙太奇只负责品牌记忆和氛围，不承担机制、信任或转化教育。</p>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>Transcript Source</h4>
+                <p>本地 ad.mp4 音轨经 whisper-cli 使用多语言 ggml-base.bin（language=en）转写；transcript.txt、transcript.srt 与 transcript.json 均仅得到 [BLANK_AUDIO]。因此本分析只使用视频关键帧与 contact_sheet.jpg 作为内容证据。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Teardown Mode</h4>
+                <p>visual-primary</p>
+              </div>
+              <div class="detail-card">
+                <h4>为什么它能打</h4>
+                <p>这条素材可能有效的核心不是解释功能，而是在 3.1 秒内用两种互补视觉完成联名身份压缩：前半段的红色敞篷车与造型人物制造时尚停留，后半段的骑行服、公路车和红色镜片把产品拉回专业运动语境；上下固定的联名与 100% 标识确保每个关键帧都有品牌归属。由于 No spoken audio，所有说服都来自颜色一致性、人物身份和场景切换。它更适合已认识品牌或联名主体的受众做记忆强化，不足以单独承担处方、变色或功能教育。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Hook 判断</h4>
+                <p>窗口：0.00-0.70s；打断方式：视觉冲击 + 联名身份；停留理由：首帧以红色敞篷车、两位佩戴红色运动眼镜的人物和上下双层联名标识同时入画；红白高对比与非典型骑行场景能快速制造时尚感和品牌辨识度。；风险：没有口播、产品特写、功能演示或明确问题，冷受众若不认识 FDJ UNITED / SUEZ 或 100% 标识，可能只把它当作短促品牌片，难以立即理解购买理由。</p>
+              </div>
+              <div class="detail-card">
+                <h4>结构判断</h4>
+                <p>注意力由红色敞篷车和红色镜片建立，随后通过联名标识说明品牌关系，再切换到三人骑行场景，把时尚造型转译为运动身份，最后以持续露出的品牌标识收尾。可见证据支持的是“联名形象记忆”，而非“功能理解—效果证明—立即购买”的完整转化链路；产品机制、价格、信任承诺与视频内 CTA 均缺失。</p>
+              </div>
+              <div class="detail-card">
+                <h4>说服机制</h4>
+                <ul class="mini-list"><li>身份与阵营感：FDJ UNITED / SUEZ 与 100% 标识贯穿全片，骑行服、红色镜片和公路车共同构成车队/专业骑行语境。</li><li>生活方式迁移：先用敞篷车和造型人物表达时尚，再用骑行场景确认运动用途，使眼镜同时承接风格和运动身份。</li><li>视觉一致性：红色车身、红色镜片与红白品牌标识重复出现，在 3.1 秒内强化颜色资产和品牌回忆。</li><li>未见功能证明：没有可见的变色过程、镜片清晰度、包覆性测试、价格、评价或风险逆转信息；不应从这些画面推断产品性能。</li></ul>
+              </div>
+              <div class="detail-card">
+                <h4>Offer 结构</h4>
+                <p>从视频内可见证据看，这是一条联名/品牌形象短片：呈现单一眼镜风格和车队身份，但没有价格、折扣、配送、保证、评价或明确按钮式 CTA。销售意图更接近先建立联名认知，再由平台或落地页承接；具体商品、优惠和信任条款不能仅由本视频判断。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="how">
+            <div class="detail-card detail-wide"><h4>关键帧证据</h4><p>竖版 360×450 的超短品牌蒙太奇，仅两个主要场景：红色敞篷车生活方式镜头与三人公路骑行合影。首帧主体是人物、红色镜片和红色车身；约 1.2 秒发生一次重大场景刷新。构图以中远景群像为主，没有镜片微距、佩戴动作或手部演示。覆盖层密度中等但高度固定：顶部为 FDJ UNITED / SUEZ，底部为 100% 标识，贯穿主要画面。视觉与音频不存在对位关系，因为音轨无口播；画面承担全部身份与使用场景表达。</p><div class="keyframe-strip"><img src="by_ad/2395528297610659/contact_sheet.jpg" alt="keyframe contact sheet" /></div><ul class="mini-list"><li>0.00-0.70s｜浅灰背景下的红色敞篷车占据画面中下部，两位人物佩戴红色镜片眼镜；上方固定出现 FDJ UNITED 与 SUEZ 标识，下方为 100% 标识。</li><li>0.70-1.20s｜敞篷车生活方式镜头继续保持，眼镜、人物与红色车身形成同色呼应；画面没有功能文字、价格或产品拆解。</li><li>1.20-1.60s｜画面从敞篷车场景切换到户外道路场景，三位穿骑行服、佩戴红色镜片眼镜的人物与公路车一起出现；上下品牌标识保持连续。</li><li>1.60-3.14s｜三位骑行者与自行车定格在明亮户外环境中，红色镜片与车队服饰清晰可见；FDJ UNITED / SUEZ 与 100% 标识持续占据上下安全区，末尾转黑。</li></ul></div>
+            <div class="detail-card detail-wide">
+              <h4>口播事实时间轴</h4>
+              <p>No spoken audio</p>
+            </div>
+            
+            <div class="detail-card detail-wide">
+              <h4>时间轴拉片</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>功能段</th><th>内容</th><th>英文脚本（音轨优先）</th><th>为什么重要</th></tr></thead><tbody><tr><td>0.00-0.70s</td><td>钩子</td><td>口播：无可确认口播｜画面：浅灰背景下的红色敞篷车占据画面中下部，两位人物佩戴红色镜片眼镜；上方固定出现 FDJ UNITED 与 SUEZ 标识，下方为 100% 标识。</td><td>[BLANK_AUDIO]</td><td>用大面积红色和人物造型先建立视觉停留，再用持续可见的联名标识完成品牌归属。</td></tr><tr><td>0.70-1.20s</td><td>identity</td><td>口播：无可确认口播｜画面：敞篷车生活方式镜头继续保持，眼镜、人物与红色车身形成同色呼应；画面没有功能文字、价格或产品拆解。</td><td>[BLANK_AUDIO]</td><td>把运动眼镜置于时尚生活方式语境，售卖的是联名气质与身份，而不是参数。</td></tr><tr><td>1.20-1.60s</td><td>transition</td><td>口播：无可确认口播｜画面：画面从敞篷车场景切换到户外道路场景，三位穿骑行服、佩戴红色镜片眼镜的人物与公路车一起出现；上下品牌标识保持连续。</td><td>[BLANK_AUDIO]</td><td>场景切换在约 1.2 秒处刷新视觉意义，并把前半段的时尚联想转接到真实骑行身份。</td></tr><tr><td>1.60-3.14s</td><td>proof/close</td><td>口播：无可确认口播｜画面：三位骑行者与自行车定格在明亮户外环境中，红色镜片与车队服饰清晰可见；FDJ UNITED / SUEZ 与 100% 标识持续占据上下安全区，末尾转黑。</td><td>[BLANK_AUDIO]</td><td>以真实运动场景和团队化造型提供使用语境与身份背书，并用固定标识完成品牌记忆；但没有形成直接销售闭环。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>视觉工程</h4>
+                <p>竖版 360×450 的超短品牌蒙太奇，仅两个主要场景：红色敞篷车生活方式镜头与三人公路骑行合影。首帧主体是人物、红色镜片和红色车身；约 1.2 秒发生一次重大场景刷新。构图以中远景群像为主，没有镜片微距、佩戴动作或手部演示。覆盖层密度中等但高度固定：顶部为 FDJ UNITED / SUEZ，底部为 100% 标识，贯穿主要画面。视觉与音频不存在对位关系，因为音轨无口播；画面承担全部身份与使用场景表达。</p>
+              </div>
+              <div class="detail-card">
+                <h4>留存假设</h4>
+                <p>红色敞篷车与骑行眼镜的反差、醒目的红白品牌标识，可能在首秒获得短暂停留；约 1.2 秒切换到三人骑行画面，是全片主要的意义刷新。风险在于后半段近似静态合影，且没有功能演示或信息递进，非品牌受众可能在理解产品价值前流失。该判断是基于画面节奏的可测试假设，不代表平台留存数据。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="remake">
+            <div class="action-grid">
+              <div class="action-card steal">
+                <span class="action-label">值得借</span>
+                <p>保留“0-1 秒非典型生活方式视觉 → 1 秒后真实运动场景”的双场景压缩结构，并让产品主色与品牌色在每一帧重复出现。</p>
+              </div>
+              <div class="action-card avoid">
+                <span class="action-label">不要照抄</span>
+                <p>不要照搬只有联名标识和群像合影、却没有镜片机制或购买理由的做法；对 Powster Halo 的冷受众，这会浪费其处方一体、变色和运动包覆等差异化表达空间。</p>
+              </div>
+              <div class="action-card recipe">
+                <span class="action-label">给视频制作的需求单</span>
+                <div class="brief-block"><div class="brief-section"><h5>拍摄目标</h5><p>借鉴竞品的超短身份片结构，同时让 Powster Halo 在 8 秒内从“好看”推进到“一体处方 + 随光变色 + 运动适配”的可理解价值。</p></div><div class="brief-section"><h5>脚本要求</h5><ul class="mini-list"><li>本版保持无口播；所有文字必须明确作为屏幕字呈现，不得伪装成口播转写。</li><li>首屏屏幕字只表达一个受众身份或痛点，例如“骑行还在戴普通处方眼镜？”；避免复用竞品措辞。</li><li>第二信息点只说明可见机制，例如“一体处方镜片，随光变色”，前提是客户能提供对应实拍证据。</li><li>结尾用一个短 CTA，例如“看清每段光线”，并搭配 Powster Halo 产品名。</li><li>不要在同一条 8 秒片中堆叠价格、UV、疏水、散光等全部卖点；每条只验证一个主机制。</li></ul></div><div class="brief-section"><h5>分镜要求</h5><ul class="mini-list"><li>0.00-0.80s：竖版中近景，模特在车边/城市出发场景戴上 Halo，镜片和框型占画面视觉中心；首屏痛点字进入。</li><li>0.80-1.80s：切到户外骑行准备镜头，人物戴头盔、扶车，保留一致服装或品牌色，建立运动身份。</li><li>1.80-3.20s：同一副眼镜从阴影进入直射光，固定机位记录镜片颜色变化；若无法真实拍到变化则删除此镜头，不使用模拟效果冒充。</li><li>3.20-4.80s：镜片/鼻托/包覆侧面的近距离运动镜头，人物转头或低头展示贴合。</li><li>4.80-6.20s：骑行经过明暗交界的动态跟拍，画面中始终看清眼镜。</li><li>6.20-8.00s：干净产品英雄镜头，屏幕字保留一个机制与 CTA，Logo 落在安全区。</li></ul></div><div class="brief-section"><h5>素材要求</h5><ul class="mini-list"><li>Powster Halo 实物至少 2 副或 2 个颜色，含可展示处方结构的镜片。</li><li>1 名真实骑行者、头盔、骑行服、公路车，以及一处可同时获得阴影和直射光的户外位置。</li><li>可验证的镜片变色实拍素材；若镜片变化需要时间，另拍固定机位延时片段。</li><li>品牌 Logo、产品名、合法可用的卖点短句与字体/色彩规范。</li><li>产品静物英雄镜头、侧面包覆特写和佩戴中近景各一组。</li></ul></div><div class="brief-section"><h5>剪辑要求</h5><ul class="mini-list"><li>交付 9:16 主版，时长 6-8 秒；前 2 秒至少两次有意义的构图/场景刷新，随后每 1-1.5 秒更新一个视觉证明。字幕/屏幕字每屏不超过两行，并放在平台安全区；使用硬切或一次简单匹配切换，避免复杂特效掩盖真实镜片变化。全片即使静音也能理解，Logo 持续但不得遮挡镜片；同时导出首屏痛点 A/B 两版。</li></ul></div></div>
+              </div>
+              <div class="action-card test">
+                <span class="action-label">下一步测试</span>
+                <p>先测首屏对象：A 版以“普通处方眼镜不适合骑行”的问题画面开场，B 版以“阴影进入阳光”的变色演示开场；其余镜头、时长和 CTA 完全一致，比较 3 秒留存与落地页点击。</p>
+              </div>
+            </div>
+          </section>
+        
+                  </div>
+                </div>
+              </div>
+            </section>
+            
+            <section class="detail-workspace" id="sample-443147930590845">
+              <div class="workspace-head">
+                <div>
+                  <div class="workspace-kicker">选中视频</div>
+                  <h3>Invis Sports</h3>
+                  <p>长 UGC 用多运动实测、贴合和处方插片维持可信度；适合借长证言逻辑，不宜照搬时长。</p>
+                </div>
+                <div class="workspace-badges">
+                  <span class="badge">A｜处方/变色长证言</span>
+                  <span class="badge alt">低相似｜成熟方法</span>
+                </div>
+              </div>
+
+              <div class="workspace-grid">
+                <div class="media-panel">
+                  <div class="video-shell"><video controls preload="metadata" poster="by_ad/443147930590845/keyframes/k01.jpg" src="by_ad/443147930590845/ad.mp4"></video></div>
+                  <div class="media-meta">
+                    <span>时长 107.069s</span>
+                    <span>存活 1482 天</span>
+                    <span>Hook 多运动场景亲测</span>
+                    <span>CTA 了解产品</span>
+                  </div>
+                  <div class="actions">
+                    <a href="https://www.facebook.com/ads/library/?id=443147930590845" target="_blank" rel="noopener">广告库</a>
+                    <a href="by_ad/443147930590845/ad.mp4" target="_blank" rel="noopener">视频源</a>
+                    <a href="https://invissports.com/collections/light-adaptive-glasses" target="_blank" rel="noopener">落地页</a>
+                  </div>
+                </div>
+
+                <div class="detail-panel">
+                  <div class="tab-bar">
+                    <button class="tab is-active" type="button" data-tab="why">为什么它能打</button>
+                    <button class="tab" type="button" data-tab="how">具体怎么拍的</button>
+                    <button class="tab" type="button" data-tab="remake">我们怎么复刻</button>
+                  </div>
+                  <div class="tab-shell">
+                    
+          <section class="tab-panel is-active" data-tab-panel="why">
+            <div class="spotlight">
+              <span class="spotlight-label">这条为什么值得看</span>
+              <p>长 UGC 用多运动实测、贴合和处方插片维持可信度；适合借长证言逻辑，不宜照搬时长。</p>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>Transcript Source</h4>
+                <p>本地 ad.mp4 真实音轨经 Whisper ggml-base 多语种模型转写（language=en），并以 transcript.srt、transcript.json 与画面口型/节奏交叉核对；00:00-01:04 有人声，01:22-01:46 仅识别为音乐。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Teardown Mode</h4>
+                <p>spoken-audio-primary</p>
+              </div>
+              <div class="detail-card">
+                <h4>为什么它能打</h4>
+                <p>这条素材的优势不是精致，而是“可相信”：真人在户外佩戴、镜片已在强光下变深、口播包含具体贴合位置，还诚实承认处方内插片尚未实测。1482 天持续在投只能说明它具备长期保留价值，不能单独证明盈利；从素材证据看，更可能有效的是骑行人群身份匹配、真实使用口吻和后半段变色证明的组合。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Hook 判断</h4>
+                <p>窗口：00:00-00:05；打断方式：真实户外骑行自拍视频 + 已佩戴的深色大盾片，先以使用者身份和场景可信度打断信息流。；停留理由：骑行装备、强日光、近距离人脸与英式口语化强评价在同一屏出现，受众无需等产品演示就能判断这是“骑友真实上脸反馈”。；风险：开头没有直接点出视力痛点、变色前后对比或处方需求；对非骑行受众，长达约 52 秒的同机位自拍可能在核心机制出现前流失。</p>
+              </div>
+              <div class="detail-card">
+                <h4>结构判断</h4>
+                <p>真实晨骑身份建立 → 上脸好评 → photochromic 与包覆体感 → 骑行/滑雪场景 → 品牌与促销 → 款式选择 → 处方内插片 → 坦白未实测边界 → 品牌拼写 → 变暗后仍看清 → 音乐化变色/款式/户外耐用蒙太奇。</p>
+              </div>
+              <div class="detail-card">
+                <h4>说服机制</h4>
+                <ul class="mini-list"><li>真人在实际骑行场景中即时评价，以使用者身份而非棚拍代言建立可信度。</li><li>用“面部与鼻梁贴合”这种具体体感替代泛泛的舒适口号。</li><li>主动披露处方内插片尚未装配，牺牲部分强说服换取诚实感。</li><li>前半段口述主张，后半段用强光变深、雪地与手持产品画面补视觉证据。</li><li>逐字母拼写品牌，解决非熟悉品牌的记忆与搜索障碍。</li><li>不同款式和多运动场景扩大适用面，兼顾功能型与礼品型购买动机。</li></ul>
+              </div>
+              <div class="detail-card">
+                <h4>Offer 结构</h4>
+                <p>口播只确认“正在促销、售价较低”，没有可靠的具体金额、折扣比例、期限或保障条款；购买推动主要来自低价感、款式选择和可选处方内插片。视觉证据中未见足以确认的统一价格终卡，因此不能补写具体优惠。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="how">
+            <div class="detail-card detail-wide"><h4>关键帧证据</h4><p>9:16 低制作感自拍视频约占前半段，近距离人脸、骑行装备和深色盾片形成稳定视觉锚点；后半段切换为品牌素材蒙太奇，使用雪地/公路高反差环境、镜片明暗变化、产品陈列和弯折动作。大字号高对比屏幕字承担功能解释，但字体、颜色与素材风格不完全统一，整体更像“真人测评 + 多条旧素材拼接”而非单一叙事成片。</p><div class="keyframe-strip"><img src="by_ad/443147930590845/contact_sheet.jpg" alt="keyframe contact sheet" /></div><ul class="mini-list"><li>00:00-00:05｜竖屏近景自拍；骑行服、头盔、户外蓝天与已变深的盾片同框。</li><li>00:05-00:20｜同机位持续展示上脸后的宽大包覆轮廓和鼻梁位置。</li><li>00:20-00:33｜自拍仍保持，产品在强光下持续处于深色状态。</li><li>00:33-00:47｜继续以本人佩戴状态为主，没有展示或安装内插片。</li><li>00:47-01:05｜近景自拍结束，深色镜片和笑容持续占据画面。</li><li>01:05-01:20｜雪地与公路场景切换；镜片在阳光下变深、手持户外展示，并用大字强调变色与无需电池。</li></ul></div>
+            <div class="detail-card detail-wide">
+              <h4>口播事实时间轴</h4>
+              <p>01:05 后未发现可确认的人声事实；01:22-01:46 的转写仅为 [Music]。后半段的“遇光变暗”“无需电池”“适合骑行/跑步/滑雪”等均来自画面或屏幕字，未计入口播事实。</p><div class="table-wrap"><table><thead><tr><th>时间</th><th>转写可信度</th><th>原文</th><th>口播事实摘要</th><th>证据说明</th></tr></thead><tbody><tr><td>00:00-00:05</td><td>high</td><td>Thursday morning out on the ride with my new cycling glasses. Bloody marvellous they are, photochromatic or photochromic whatever you say and the seal on them is fantastic around the</td><td>出镜者说自己周四早晨正在骑行，并称这是新入手的骑行眼镜、体验很好。</td><td>真实音轨口播；画面同时可见骑行服、头盔和佩戴状态。</td></tr><tr><td>00:05-00:11</td><td>high</td><td>photochromatic or photochromic whatever you say and the seal on them is fantastic around the face they can be used for cycling or skiing or whatever you want. The seal on the bridge of the nose</td><td>出镜者明确提到镜片是 photochromic，并称眼镜贴合面部的包覆/密封感很好。</td><td>真实音轨口播；photochromic 发音有自我纠正，但语义清楚。</td></tr><tr><td>00:11-00:20</td><td>high</td><td>face they can be used for cycling or skiing or whatever you want. The seal on the bridge of the nose and around the face is absolutely tremendous. They&#x27;re made by a company called Invis</td><td>出镜者说可用于骑行或滑雪，并再次强调鼻梁及面部周围的贴合表现。</td><td>真实音轨口播；关于滑雪是口播用途主张，不是当前自拍场景的实测。</td></tr><tr><td>00:20-00:27</td><td>medium</td><td>and around the face is absolutely tremendous. They&#x27;re made by a company called Invis and they have a fantastic deal going on right now for nominal sale price, absolutely phenomenal. They&#x27;ve got a couple of different designs and different colours and they also come with</td><td>出镜者说品牌是 Invis，并称当时有促销、售价较低。</td><td>品牌名清晰；Whisper 对描述价格的个别词可能有偏差，因此仅保留“有促销、价格低”的稳健语义，不推断具体金额。</td></tr><tr><td>00:27-00:33</td><td>high</td><td>They&#x27;ve got a couple of different designs and different colours and they also come with a prescription insert if you need that. Now I will need it. I&#x27;m not wearing the prescription</td><td>出镜者说产品有不同设计和颜色可选。</td><td>真实音轨口播；本段画面仍为单一佩戴款式，未独立展示全部变体。</td></tr><tr><td>00:33-00:41</td><td>high</td><td>a prescription insert if you need that. Now I will need it. I&#x27;m not wearing the prescription insert today because I haven&#x27;t had the lenses made yet because these only arrived a couple of days</td><td>出镜者说产品可配处方内插片；他本人需要该功能，但当天尚未装配，因为处方镜片还未制作。</td><td>真实音轨口播；这是对“可用内插片”的陈述，同时主动披露本次佩戴未验证处方内插片体验。</td></tr><tr><td>00:41-00:52</td><td>high</td><td>insert today because I haven&#x27;t had the lenses made yet because these only arrived a couple of days ago but I&#x27;m serious folks these are absolutely fantastic glasses. Invis, I-N-V-I-S, India, November, Victor, India, Sierra. Have a great weekend if I don&#x27;t speak to you tomorrow,</td><td>出镜者说眼镜几天前才到货，但再次给出强烈正面评价，并逐字母拼出 Invis 品牌名。</td><td>真实音轨口播；评价来自短期初体验，不应外推为长期耐用性验证。</td></tr><tr><td>00:52-01:05</td><td>high</td><td>India, November, Victor, India, Sierra. Have a great weekend if I don&#x27;t speak to you tomorrow, peace and love. Out, yes I can see you even though they&#x27;re dark.</td><td>收尾时出镜者说镜片已经变暗，但自己仍能看见镜头前方。</td><td>真实音轨口播与深色镜片自拍画面同时出现；这是主观可视体验，不等于实验室透光率证明。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-card detail-wide"><h4>完整口播原文</h4><pre class="transcript-full">Thursday morning out on the ride with my new cycling glasses. Bloody marvellous they are,
+ photochromatic or photochromic whatever you say and the seal on them is fantastic around the
+ face they can be used for cycling or skiing or whatever you want. The seal on the bridge of the nose
+ and around the face is absolutely tremendous. They&#x27;re made by a company called Invis
+ and they have a fantastic deal going on right now for nominal sale price, absolutely phenomenal.
+ They&#x27;ve got a couple of different designs and different colours and they also come with
+ a prescription insert if you need that. Now I will need it. I&#x27;m not wearing the prescription
+ insert today because I haven&#x27;t had the lenses made yet because these only arrived a couple of days
+ ago but I&#x27;m serious folks these are absolutely fantastic glasses. Invis, I-N-V-I-S,
+ India, November, Victor, India, Sierra. Have a great weekend if I don&#x27;t speak to you tomorrow,
+ peace and love. Out, yes I can see you even though they&#x27;re dark.
+ [Music]</pre></div>
+            <div class="detail-card detail-wide">
+              <h4>时间轴拉片</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>功能段</th><th>内容</th><th>英文脚本（音轨优先）</th><th>为什么重要</th></tr></thead><tbody><tr><td>00:00-00:05</td><td>场景钩子 / 身份建立</td><td>口播：出镜者说自己正在晨骑，戴的是新骑行眼镜，并给出强烈正面评价。｜画面：竖屏近景自拍；骑行服、头盔、户外蓝天与已变深的盾片同框。</td><td>Thursday morning out on the ride with my new cycling glasses. Bloody marvellous they are, photochromatic or photochromic whatever you say and the seal on them is fantastic around the</td><td>先证明“真实人在真实场景中使用”，降低硬广感，并让目标骑行人群迅速自我识别。</td></tr><tr><td>00:05-00:20</td><td>核心功能 + 佩戴体感</td><td>口播：说明镜片会随光变化，强调面部、鼻梁周围贴合，并扩展到骑行与滑雪。｜画面：同机位持续展示上脸后的宽大包覆轮廓和鼻梁位置。</td><td>photochromatic or photochromic whatever you say and the seal on them is fantastic around the face they can be used for cycling or skiing or whatever you want. The seal on the bridge of the nose and around the face is absolutely tremendous. They&#x27;re made by a company called Invis</td><td>功能主张与上脸特写同步，观众能立刻把“变色”和“包覆”映射到可见产品。</td></tr><tr><td>00:20-00:33</td><td>品牌、促销与选择面</td><td>口播：说出 Invis 品牌、正在促销，并提到不同设计和颜色。｜画面：自拍仍保持，产品在强光下持续处于深色状态。</td><td>and around the face is absolutely tremendous. They&#x27;re made by a company called Invis and they have a fantastic deal going on right now for nominal sale price, absolutely phenomenal. They&#x27;ve got a couple of different designs and different colours and they also come with a prescription insert if you need that. Now I will need it. I&#x27;m not wearing the prescription</td><td>在兴趣形成后补品牌和购买理由，但因缺少具体价签或多款实拍，优惠与变体证据主要依赖口播。</td></tr><tr><td>00:33-00:47</td><td>处方能力 + 可信限制披露</td><td>口播：说明可使用处方内插片；同时坦白自己尚未装片、眼镜刚到几天。｜画面：继续以本人佩戴状态为主，没有展示或安装内插片。</td><td>a prescription insert if you need that. Now I will need it. I&#x27;m not wearing the prescription insert today because I haven&#x27;t had the lenses made yet because these only arrived a couple of days ago but I&#x27;m serious folks these are absolutely fantastic glasses. Invis, I-N-V-I-S,</td><td>主动承认未实测的边界提升真实感；但也暴露了处方能力缺少画面证明，是说服链的主要缺口。</td></tr><tr><td>00:47-01:05</td><td>品牌记忆 + 体验收口</td><td>口播：逐字母拼出 Invis，并以镜片变暗后仍能看清作个人体验收口。｜画面：近景自拍结束，深色镜片和笑容持续占据画面。</td><td>ago but I&#x27;m serious folks these are absolutely fantastic glasses. Invis, I-N-V-I-S, India, November, Victor, India, Sierra. Have a great weekend if I don&#x27;t speak to you tomorrow, peace and love. Out, yes I can see you even though they&#x27;re dark.</td><td>品牌拼写提高搜索记忆，最终体验句为前述变色功能补一层主观验证。</td></tr><tr><td>01:05-01:20</td><td>机制演示蒙太奇</td><td>口播：无可确认口播，进入音乐段。｜画面：雪地与公路场景切换；镜片在阳光下变深、手持户外展示，并用大字强调变色与无需电池。</td><td></td><td>把前半段主要靠口述的 photochromic 主张转成可见的明暗变化，补上最关键的产品证明。</td></tr><tr><td>01:20-01:36</td><td>款式/人群扩展</td><td>口播：无可确认口播，仅有音乐。｜画面：不同框型、不同镜片状态和产品陈列快速切换；屏幕字将受众扩展到骑行、跑步和滑雪。</td><td>[Music]</td><td>通过多款视觉和多运动场景放大市场覆盖，但信息较散，弱化了单一购买理由。</td></tr><tr><td>01:36-01:47</td><td>耐用场景 / 尾部证明</td><td>口播：无可确认口播，仅有音乐。｜画面：户外手持深浅镜片展示，雪景中双手弯折镜架，画面强调清色镜片遇光变暗。</td><td>[Music]</td><td>以材料动作和极端天气场景补耐用、户外适用的直觉证据；但没有清晰终卡或强 CTA，转化收口偏弱。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>视觉工程</h4>
+                <p>9:16 低制作感自拍视频约占前半段，近距离人脸、骑行装备和深色盾片形成稳定视觉锚点；后半段切换为品牌素材蒙太奇，使用雪地/公路高反差环境、镜片明暗变化、产品陈列和弯折动作。大字号高对比屏幕字承担功能解释，但字体、颜色与素材风格不完全统一，整体更像“真人测评 + 多条旧素材拼接”而非单一叙事成片。</p>
+              </div>
+              <div class="detail-card">
+                <h4>留存假设</h4>
+                <p>约 0-20 秒由真人、骑行身份和具体体感维持相关性；20-52 秒同机位、重复正面评价，留存可能依赖出镜者人格而非节奏。约 65 秒后画面从自拍突变为高频产品蒙太奇，能重新唤醒注意力，但核心变色演示出现较晚；107 秒长度更适合已被骑行场景筛选的暖受众或 UGC 观看者，不适合作为高效率冷流量首触达模板。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="remake">
+            <div class="action-grid">
+              <div class="action-card steal">
+                <span class="action-label">值得借</span>
+                <p>复制“真实运动场景 + 上脸近景 + 一句具体体感”的开头，而不是复制竞品措辞。；保留对未验证部分的边界披露，用真实限制换取 UGC 信任。；把变色前后、包覆轮廓和处方解决方案都做成可见动作证据。；用一句容易搜索/记忆的品牌收口，但改成更短、更自然的视觉终卡。；让真人证言和机制演示互相校验：人说的每个核心卖点，随后都出现对应镜头。</p>
+              </div>
+              <div class="action-card avoid">
+                <span class="action-label">不要照抄</span>
+                <p>避免 50 秒以上单机位自拍后才出现核心机制演示。；避免用未装配的处方内插片口述代替真实处方视觉证明。；避免同时堆叠骑行、跑步、滑雪、礼物等过多人群，导致首要受众模糊。；避免只说“有优惠”却不给可核实价格、期限或保障。；避免多个字体、颜色和素材画幅拼贴造成廉价感，也不要把屏幕字误记为口播。</p>
+              </div>
+              <div class="action-card recipe">
+                <span class="action-label">给视频制作的需求单</span>
+                <div class="brief-block"><div class="brief-section"><h5>拍摄目标</h5><p>把 Invis 的“真实骑友可信度”保留，但把核心证明前置，并将“可选处方内插片”升级为 Halo 的一体式处方运动镜方案，明确击中不想戴隐形、普通处方眼镜易滑或视野受限的人群。</p></div><div class="brief-section"><h5>脚本要求</h5><ul class="mini-list"><li>0-2 秒必须直接提出一个真实视力/运动冲突，并同步展示问题动作；不要只说产品好。</li><li>2-8 秒说明一体式处方盾片如何同时处理看清、包覆与运动稳定，措辞使用 Halo 自身证据。</li><li>8-15 秒完成一次可辨认的明暗环境切换，并避免用剪辑伪装瞬时变色。</li><li>15-21 秒加入一项可见的镜片/表面证据，如水滴、风吹、颠簸稳定或周边视野动作。</li><li>结尾只保留一个主张、一个价格/保障信息组和一个 CTA；所有时间、性能与医疗相关表述须与落地页可核实信息一致。</li></ul></div><div class="brief-section"><h5>分镜要求</h5><ul class="mini-list"><li>镜头 1：普通处方眼镜或隐形眼镜准备过程造成的不便，人物立即看向镜头。</li><li>镜头 2：Halo 一体式处方盾片上脸特写，拍清镜片、鼻梁和包覆轮廓。</li><li>镜头 3：骑行者做低头、左右看和模拟颠簸动作，展示稳定性。</li><li>镜头 4：同一机位从阴影进入阳光，保留连续时间证据，展示镜片由浅到深。</li><li>镜头 5：主观视角或眼部反应，说明看路面与周边环境的体验，不虚构光学参数。</li><li>镜头 6：水滴或风环境的简短实拍，证明与落地页一致的表面/防护卖点。</li><li>镜头 7：产品近景 + 可核实价格、退换和交付信息 + 单一访问产品页 CTA。</li></ul></div><div class="brief-section"><h5>素材要求</h5><ul class="mini-list"><li>真实需要处方矫正、能自然表达的骑行者 1 名</li><li>Halo 成品处方运动镜至少 1 副，另备普通处方眼镜或隐形眼镜作为问题对照</li><li>可连续拍摄的明暗交界路线或室内外出入口</li><li>头盔、骑行服、自行车等真实使用道具</li><li>稳定手机机位、领夹麦或防风收音、镜片特写微距能力</li><li>与落地页一致的价格、退换、定制与配送信息终卡素材</li></ul></div><div class="brief-section"><h5>剪辑要求</h5><ul class="mini-list"><li>首个功能证明在 2 秒内出现，前 15 秒平均 1.5-2.5 秒产生一次信息推进。</li><li>真人口播保留自然停顿，但删除重复夸赞和无关寒暄。</li><li>变色演示使用连续镜头或时间标识，避免观众把调色误认作产品效果。</li><li>字幕只转写真实口播；额外卖点以“画面标注”另层呈现，并保持统一字重、颜色与安全区。</li><li>音乐低于人声，转场以功能逻辑连接，最终 3-5 秒保留稳定终卡和可点击 CTA。</li></ul></div></div>
+              </div>
+              <div class="action-card test">
+                <span class="action-label">下一步测试</span>
+                <p>A/B 测试同一 24 秒 UGC 的两种前 3 秒：A 版先演普通处方眼镜在颠簸中下滑，B 版先演 Halo 镜片从阴影进入阳光变深；后续镜头、口播、受众和预算保持一致，主看 3 秒留存、落地页点击率与购买转化，验证“处方痛点”还是“变色视觉”更适合作为 Halo 的冷启动钩子。</p>
+              </div>
+            </div>
+          </section>
+        
+                  </div>
+                </div>
+              </div>
+            </section>
+            
+            <section class="detail-workspace" id="sample-983731640353381">
+              <div class="workspace-head">
+                <div>
+                  <div class="workspace-kicker">选中视频</div>
+                  <h3>SportRx</h3>
+                  <p>用坑洼后普通处方眼镜飞落的失败演示，把“无需隐形、稳定清晰”变成可见问题—方案，是最值得优先复刻的钩子。</p>
+                </div>
+                <div class="workspace-badges">
+                  <span class="badge">S｜处方痛点标杆</span>
+                  <span class="badge alt">低相似｜成熟方法</span>
+                </div>
+              </div>
+
+              <div class="workspace-grid">
+                <div class="media-panel">
+                  <div class="video-shell"><video controls preload="metadata" poster="by_ad/983731640353381/keyframes/k01.jpg" src="by_ad/983731640353381/ad.mp4"></video></div>
+                  <div class="media-meta">
+                    <span>时长 111.083s</span>
+                    <span>存活 382 天</span>
+                    <span>Hook 普通处方眼镜飞落</span>
+                    <span>CTA 选配处方骑行眼镜</span>
+                  </div>
+                  <div class="actions">
+                    <a href="https://www.facebook.com/ads/library/?id=983731640353381" target="_blank" rel="noopener">广告库</a>
+                    <a href="by_ad/983731640353381/ad.mp4" target="_blank" rel="noopener">视频源</a>
+                    <a href="https://www.sportrx.com/shopby/best_sports-cycling.html" target="_blank" rel="noopener">落地页</a>
+                  </div>
+                </div>
+
+                <div class="detail-panel">
+                  <div class="tab-bar">
+                    <button class="tab is-active" type="button" data-tab="why">为什么它能打</button>
+                    <button class="tab" type="button" data-tab="how">具体怎么拍的</button>
+                    <button class="tab" type="button" data-tab="remake">我们怎么复刻</button>
+                  </div>
+                  <div class="tab-shell">
+                    
+          <section class="tab-panel is-active" data-tab-panel="why">
+            <div class="spotlight">
+              <span class="spotlight-label">这条为什么值得看</span>
+              <p>用坑洼后普通处方眼镜飞落的失败演示，把“无需隐形、稳定清晰”变成可见问题—方案，是最值得优先复刻的钩子。</p>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>Transcript Source</h4>
+                <p>本地 ad.mp4 真实音轨经 whisper-cli 转写；依据 transcript.json、transcript.srt 与 transcript.txt，模型为 ggml-base.bin 多语言模型并显式指定 language=en。口播是脚本事实的唯一来源；同期字幕和画面只用于时序对齐、视觉分析与必要的限制提示。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Teardown Mode</h4>
+                <p>spoken-audio-primary</p>
+              </div>
+              <div class="detail-card">
+                <h4>为什么它能打</h4>
+                <p>它先证明“旧方案为什么失败”，再解释“运动处方眼镜应该满足什么”，最后回答“线上买错怎么办”。开场滑落、镜腿抓附近景和多副上脸是三类低理解成本的画面证据；口播则把这些画面串成处方骑行者的完整决策路径。与只罗列变色、轻量等功能相比，这条素材先用真实使用障碍定义评价标准，再用服务和退货处理高客单购买风险，因此更能覆盖从问题认知到比较、信任和行动的完整漏斗。</p>
+              </div>
+              <div class="detail-card">
+                <h4>Hook 判断</h4>
+                <p>窗口：0.000-6.740s：创作者正对镜头先问“处方骑行太阳镜有什么问题”，随即低头模拟颠簸，让黑色眼镜从正常位置滑到鼻梁下方，并口述撞到坑洼后眼镜垂挂在脸上的结果。；打断方式：可视化失败演示 + 明确品类问题 + 身体动作反差。；停留理由：观众在前 3 秒先听到与自身高度相关的品类问题，随后立刻看到眼镜滑落这一无需解释的失败结果；问题与证明在同一人物、同一机位连续完成，信息成本很低。；风险：颠簸由室内低头动作模拟，并非真实骑行路测；如果把演示拍得过于夸张，可能被视为表演。开场强依赖有处方骑行需求的窄人群，对泛运动受众的覆盖有限。</p>
+              </div>
+              <div class="detail-card">
+                <h4>结构判断</h4>
+                <p>素材遵循“失败演示钩子 → 拆解旧眼镜失效原因 → 引出专业运动处方渠道 → 用轻量与抓附解释机制 → 用无需隐形眼镜强化个人收益 → 展示多款与多场景 → 主动提出线上试戴顾虑 → 以验光师、退货和处方利益逆转风险 → CTA”的长链路。它不是依靠快速蒙太奇成交，而是让一个看似真实的使用者完成从痛点、选品标准到购买保障的连续论证。</p>
+              </div>
+              <div class="detail-card">
+                <h4>说服机制</h4>
+                <ul class="mini-list"><li>问题可视化：眼镜滑到鼻梁下方把“运动中固定不牢”转成即时可见的失败结果。</li><li>因果拆解：先说前端重与无抓附，再展示替代品的轻量和接触部位，形成旧品失效原因与新品设计理由的对应关系。</li><li>身份可信度：创作者以处方骑行者口吻谈室内骑行、比赛和隐形眼镜，塑造同类用户而非纯主持人的体验感；这只是广告呈现方式，未验证其真实身份。</li><li>选择架构：同时出现自有/渠道内产品与其他品牌款式，使品牌更像专业选配平台而非单一镜框卖家。</li><li>顾虑预处理：主动承认线上买眼镜难，再用专家沟通、退货和处方利益回应，完整覆盖高参与度商品的风险感。</li></ul>
+              </div>
+              <div class="detail-card">
+                <h4>Offer 结构</h4>
+                <p>核心不是折扣，而是“专业选配 + 降低买错风险 + 处方成本利益”的三层成交结构：先以运动处方专长建立品类权威，再用在线验光师与退货政策消除线上购买顾虑，最后口播购买镜框可获得标准单光处方镜片。画面明确显示 Restrictions apply，且片中未给出价格、折扣比例、具体退货时限或资格细则，因此这些承诺只能按广告口播记录，不能外推为无条件保证。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="how">
+            <div class="detail-card detail-wide"><h4>关键帧证据</h4><p>首帧主体：桌前男性创作者正面佩戴黑色处方运动眼镜，白色逐句字幕从第一秒出现。；可见证明：开场滑落失败演示、轻量结构与抓附部位近景、多副眼镜上脸对比；变色和重量并无受控前后测试或量化证据。；视听对齐：口播提到滑落时眼镜同步下滑，提到抓附时切接触部位近景，提到透明/变色/休闲款时换戴相应眼镜；服务与政策主要靠人物口述和字幕，没有网站流程截图。</p><div class="keyframe-strip"><img src="by_ad/983731640353381/contact_sheet.jpg" alt="keyframe contact sheet" /></div><ul class="mini-list"><li>0.000-6.740s｜竖屏桌前自拍视频；创作者先正常佩戴黑色眼镜，再低头让镜框滑落到鼻梁下方，逐句字幕居中跟随。</li><li>6.740-18.640s｜摘下旧眼镜并切到镜框、镜腿近景；创作者用手举起、翻转产品配合说明。</li><li>18.640-29.080s｜回到人物中近景，创作者将替代眼镜放到桌面前景并拿起展示，字幕保持节奏。</li><li>29.080-44.560s｜镜腿和接触部位的手持微距，与正面佩戴清透运动款交替；创作者用双手指向镜框两侧。</li><li>44.560-60.240s｜清透镜片上脸后，创作者转身取出其他眼镜；镜腿、鼻托与品牌细节近景穿插。</li><li>60.240-71.120s｜镜片与镜腿近景后切到深色运动眼镜上脸；画面仍处于室内，没有完整日照变色实测。</li></ul></div>
+            <div class="detail-card detail-wide">
+              <h4>口播事实时间轴</h4>
+              <p>英语人声连续、背景干扰低，Whisper 分段与画面字幕整体一致，因此整体置信度为高。品牌名与核心卖点清楚；赛事专名和部分退货句法存在识别歧义，已降级为 mostly-clear 并避免扩写。所有口播事实都来自真实音轨；屏幕字幕未被冒充为口播，画面中的 Restrictions apply 仅作为优惠资格的视觉限制说明。</p><div class="table-wrap"><table><thead><tr><th>时间</th><th>转写可信度</th><th>原文</th><th>口播事实摘要</th><th>证据说明</th></tr></thead><tbody><tr><td>0.000-6.740s</td><td>clear</td><td>Want to see the problem with prescription cycling sunglasses? That&#x27;s it right there. I hit a pothole and now they&#x27;re dangling off my face.</td><td>讲述者用“处方骑行太阳镜有什么问题”起问，并称自己撞到坑洼后眼镜垂挂在脸上。</td><td>来自 Whisper 第 1-2 段；开场画面同步呈现眼镜从正常佩戴滑落到鼻梁下方，但事实表述仍只转述口播。</td></tr><tr><td>6.740-18.640s</td><td>clear</td><td>These I hated these things. These are not meant for sports. They&#x27;re front heavy, the lenses are heavy, and there&#x27;s just no grip. There&#x27;s nothing holding them to my face. Fortunately, there is a company that</td><td>讲述者称原来的眼镜并非为运动设计，前端和镜片偏重，而且缺少抓附力，无法固定在脸上。</td><td>来自 Whisper 第 3-5 段；这些是讲述者对旧眼镜的个人判断，不等同于独立产品测试结论。</td></tr><tr><td>18.640-24.280s</td><td>clear</td><td>specializes in sports, specific prescription eyewear, and that is sport RX.</td><td>口播称 SportRx 专门提供运动场景的处方眼镜。</td><td>来自 Whisper 第 6 段；这里只记录广告中的品牌定位陈述，未作外部核验。</td></tr><tr><td>24.280-36.860s</td><td>clear</td><td>These are their Olsins. I love these things. Obviously, these are meant for sports. They&#x27;re super lightweight, especially on the front where it matters, but more importantly, they have grip all over the place. So what these feel like are</td><td>讲述者称展示的运动款眼镜重量轻，尤其前端轻，并且镜架多处具有抓附设计。</td><td>来自 Whisper 第 7-9 段；画面以镜腿与接触部位近景配合，但重量和抓附效果未进行量化测试。</td></tr><tr><td>36.860-44.560s</td><td>clear</td><td>cycling specific sunglasses that are not prescription. That&#x27;s really the gold standard. I don&#x27;t have to put contacts in, but I have all of the other benefits.</td><td>讲述者认为这副处方眼镜戴起来像非处方的骑行专用太阳镜，因此无需戴隐形眼镜也能保留运动眼镜的其他好处。</td><td>来自 Whisper 第 10-11 段；属于使用者体验与类比，不是实验性证明。</td></tr><tr><td>44.560-60.240s</td><td>mostly-clear</td><td>These are obviously for indoor riding, they&#x27;re clear lenses, but I also have these other ones that I&#x27;m actually taking with me to Tour of America&#x27;s Darryland. These are from Oakley, so it&#x27;s not just their in-house brands, but these obviously are meant for sports as well. They are prescription. These are</td><td>口播区分了室内骑行使用的透明镜片，并说明还有其他品牌的运动处方款可供户外比赛使用。</td><td>来自 Whisper 第 12-15 段；专有赛事名称的转写有歧义，因此不复述赛事全名，保留可确认的产品与场景事实。</td></tr><tr><td>60.240-71.120s</td><td>clear</td><td>for me right here. You can see these are transition lenses. This is where they start, but when they get exposed to the sun, they darken, and these are going to be perfect for the twilight racing I&#x27;m doing. A couple of things,</td><td>讲述者称展示的镜片是变色镜片，受到阳光照射会变暗，适合他计划参加的暮光时段骑行比赛。</td><td>来自 Whisper 第 16-18 段；画面只展示镜片与佩戴状态，没有出现受控日照前后的完整变色过程。</td></tr><tr><td>71.120-85.280s</td><td>mostly-clear</td><td>because I know you&#x27;re thinking it&#x27;s really hard to buy sunglasses, or even casual. I have these casuals from them, too, without trying them on, because that&#x27;s the problem with glasses. They are so unique. Here&#x27;s what&#x27;s unique</td><td>讲述者提出线上购买眼镜的顾虑：未试戴时很难判断是否适合，因为不同眼镜的适配感很个体化。</td><td>来自 Whisper 第 19-21 段；中间关于休闲款的句法略有断裂，但“未试戴难买”和“适配个体化”的含义清楚。</td></tr><tr><td>85.280-108.200s</td><td>mostly-clear</td><td>about SportRx is they just want you to be satisfied. They have expert opticians that you can chat with live on their website, and then also they have a very lenient return policy. If you don&#x27;t like what you buy, send it back big just once you&#x27;d be happy, and then finally free standard single vision prescriptions with the purchase of any frames. So ditch the junk and check out</td><td>口播称网站提供专业验光师在线沟通、较宽松的退货政策，并在购买镜框时提供标准单光处方镜片。</td><td>来自 Whisper 第 22-26 段；免费标准单光处方的表述在画面中同时出现“Restrictions apply”限制提示，因此不能解读为无条件优惠。</td></tr><tr><td>108.200-109.760s</td><td>clear</td><td>SportRx.</td><td>口播以淘汰不合适旧眼镜并查看 SportRx 的直接行动号召收尾。</td><td>来自 Whisper 第 27 段；这是明确 CTA，不含额外折扣承诺。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-card detail-wide"><h4>完整口播原文</h4><pre class="transcript-full">Want to see the problem with prescription cycling sunglasses?
+ That&#x27;s it right there. I hit a pothole and now they&#x27;re dangling off my face.
+ These I hated these things. These are not meant for sports.
+ They&#x27;re front heavy, the lenses are heavy, and there&#x27;s just no grip.
+ There&#x27;s nothing holding them to my face. Fortunately, there is a company that
+ specializes in sports, specific prescription eyewear, and that is sport RX.
+ These are their Olsins. I love these things. Obviously, these are meant for sports.
+ They&#x27;re super lightweight, especially on the front where it matters, but more
+ importantly, they have grip all over the place. So what these feel like are
+ cycling specific sunglasses that are not prescription. That&#x27;s really the gold
+ standard. I don&#x27;t have to put contacts in, but I have all of the other benefits.
+ These are obviously for indoor riding, they&#x27;re clear lenses, but I also have
+ these other ones that I&#x27;m actually taking with me to Tour of America&#x27;s
+ Darryland. These are from Oakley, so it&#x27;s not just their in-house brands, but
+ these obviously are meant for sports as well. They are prescription. These are
+ for me right here. You can see these are transition lenses. This is where
+ they start, but when they get exposed to the sun, they darken, and these are
+ going to be perfect for the twilight racing I&#x27;m doing. A couple of things,
+ because I know you&#x27;re thinking it&#x27;s really hard to buy sunglasses, or even
+ casual. I have these casuals from them, too, without trying them on, because
+ that&#x27;s the problem with glasses. They are so unique. Here&#x27;s what&#x27;s unique
+ about SportRx is they just want you to be satisfied. They have
+ expert opticians that you can chat with live on their website, and then also
+ they have a very lenient return policy. If you don&#x27;t like what you buy, send it
+ back big just once you&#x27;d be happy, and then finally free standard single vision
+ prescriptions with the purchase of any frames. So ditch the junk and check out
+ SportRx.</pre></div>
+            <div class="detail-card detail-wide">
+              <h4>时间轴拉片</h4>
+              <div class="table-wrap"><table><thead><tr><th>时间</th><th>功能段</th><th>内容</th><th>英文脚本（音轨优先）</th><th>为什么重要</th></tr></thead><tbody><tr><td>0.000-6.740s</td><td>hook / failure-demo</td><td>口播：提出处方骑行太阳镜的问题，并称撞到坑洼后眼镜垂挂在脸上。｜画面：竖屏桌前自拍视频；创作者先正常佩戴黑色眼镜，再低头让镜框滑落到鼻梁下方，逐句字幕居中跟随。</td><td>Want to see the problem with prescription cycling sunglasses? That&#x27;s it right there. I hit a pothole and now they&#x27;re dangling off my face.</td><td>把抽象的“运动适配差”变成一眼可懂的失败动作，先建立痛点再讲品牌。</td></tr><tr><td>6.740-18.640s</td><td>problem-amplification</td><td>口播：批评旧眼镜前端重、镜片重、缺少抓附力，称其不适合运动。｜画面：摘下旧眼镜并切到镜框、镜腿近景；创作者用手举起、翻转产品配合说明。</td><td>These I hated these things. These are not meant for sports. They&#x27;re front heavy, the lenses are heavy, and there&#x27;s just no grip. There&#x27;s nothing holding them to my face. Fortunately, there is a company that</td><td>把一次滑落扩展为重量与固定结构两个可理解的原因，为后续解决方案设定比较维度。</td></tr><tr><td>18.640-29.080s</td><td>solution-introduction</td><td>口播：引出专做运动处方眼镜的 SportRx，并展示一副运动款。｜画面：回到人物中近景，创作者将替代眼镜放到桌面前景并拿起展示，字幕保持节奏。</td><td>specializes in sports, specific prescription eyewear, and that is sport RX. These are their Olsins. I love these things. Obviously, these are meant for sports.</td><td>在问题讲清后才出现品牌，减少硬广感，同时让产品承担“专为运动设计”的解决角色。</td></tr><tr><td>29.080-44.560s</td><td>mechanism / benefit-proof</td><td>口播：强调前端轻、镜架多处有抓附，并称佩戴感接近非处方骑行眼镜、无需隐形眼镜。｜画面：镜腿和接触部位的手持微距，与正面佩戴清透运动款交替；创作者用双手指向镜框两侧。</td><td>They&#x27;re super lightweight, especially on the front where it matters, but more importantly, they have grip all over the place. So what these feel like are cycling specific sunglasses that are not prescription. That&#x27;s really the gold standard. I don&#x27;t have to put contacts in, but I have all of the other benefits.</td><td>将解决方案拆成轻量与抓附两个结构理由，再落到“不戴隐形也能运动”的用户收益。</td></tr><tr><td>44.560-60.240s</td><td>range / use-case-expansion</td><td>口播：说明透明镜片适合室内骑行，并展示另一副来自外部品牌的运动处方款用于比赛。｜画面：清透镜片上脸后，创作者转身取出其他眼镜；镜腿、鼻托与品牌细节近景穿插。</td><td>These are obviously for indoor riding, they&#x27;re clear lenses, but I also have these other ones that I&#x27;m actually taking with me to Tour of America&#x27;s Darryland. These are from Oakley, so it&#x27;s not just their in-house brands, but these obviously are meant for sports as well. They are prescription. These are</td><td>从单副推荐扩展到室内、户外与多品牌选择，强化 SportRx 作为专业选配渠道的角色。</td></tr><tr><td>60.240-71.120s</td><td>feature / scenario-fit</td><td>口播：说明变色镜片见光会变暗，并将其与暮光比赛场景连接。｜画面：镜片与镜腿近景后切到深色运动眼镜上脸；画面仍处于室内，没有完整日照变色实测。</td><td>for me right here. You can see these are transition lenses. This is where they start, but when they get exposed to the sun, they darken, and these are going to be perfect for the twilight racing I&#x27;m doing. A couple of things,</td><td>把变色功能翻译为光线变化场景的实际用途，但视觉证明弱于口播承诺。</td></tr><tr><td>71.120-85.280s</td><td>objection-framing</td><td>口播：主动提出线上买眼镜难以试戴、适配感因人而异的顾虑。｜画面：创作者依次换戴休闲款和深色镜框，主要以正面与侧面佩戴展示支撑“适配个体化”。</td><td>because I know you&#x27;re thinking it&#x27;s really hard to buy sunglasses, or even casual. I have these casuals from them, too, without trying them on, because that&#x27;s the problem with glasses. They are so unique. Here&#x27;s what&#x27;s unique</td><td>先替观众说出购买阻力，使下一段的验光师与退货政策成为针对性风险逆转，而非孤立福利。</td></tr><tr><td>85.280-103.000s</td><td>trust / risk-reversal</td><td>口播：介绍网站可与专业验光师实时沟通，以及较宽松的退货政策。｜画面：人物戴着深色眼镜正对镜头解释，间或切到镜腿近景；字幕持续承担信息锚点。</td><td>about SportRx is they just want you to be satisfied. They have expert opticians that you can chat with live on their website, and then also they have a very lenient return policy. If you don&#x27;t like what you buy, send it back big just once you&#x27;d be happy, and then finally free standard single vision prescriptions with the purchase of any frames. So ditch the junk and check out</td><td>针对“买错尺寸或适配不佳”的核心顾虑提供人工帮助和退路，降低高客单处方眼镜的决策风险。</td></tr><tr><td>103.000-111.083s</td><td>offer / cta</td><td>口播：称购买镜框可获得标准单光处方镜片，并号召淘汰不合适旧眼镜、查看 SportRx。｜画面：人物佩戴黑色眼镜口播优惠，底部出现 Restrictions apply；结尾举起眼镜并指向镜头收口。</td><td>prescriptions with the purchase of any frames. So ditch the junk and check out SportRx.</td><td>用一个具体处方利益完成成交理由，再以实物动作加强 CTA；限制提示提醒该利益并非无条件。</td></tr></tbody></table></div>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-card">
+                <h4>视觉工程</h4>
+                <p>首帧主体：桌前男性创作者正面佩戴黑色处方运动眼镜，白色逐句字幕从第一秒出现。；镜头模式：固定机位人物近景 → 眼镜滑落动作 → 旧镜框微距 → 人物引出品牌 → 运动款镜腿/接触部位微距 → 多副眼镜试戴 → 人物解释服务与优惠 → 举起实物 CTA。；刷新节奏：主体机位长期稳定，约每 5-10 秒通过摘戴、换镜框或切微距刷新；字幕按短语频繁变化，承担长口播中的注意力维持。；景别组合：以人物中近景为主，辅以镜腿、鼻托和框体的手持微距；全片未见真实骑行或户外变色测试画面。；文字密度：高；几乎全程有居中白色描边字幕，结尾优惠段底部另有 Restrictions apply 限制提示。；动作线索：低头制造滑落、摘戴眼镜、手持旋转镜腿、指向接触部位、连续更换镜框、结尾举起实物。；可见证明：开场滑落失败演示、轻量结构与抓附部位近景、多副眼镜上脸对比；变色和重量并无受控前后测试或量化证据。；视听对齐：口播提到滑落时眼镜同步下滑，提到抓附时切接触部位近景，提到透明/变色/休闲款时换戴相应眼镜；服务与政策主要靠人物口述和字幕，没有网站流程截图。</p>
+              </div>
+              <div class="detail-card">
+                <h4>留存假设</h4>
+                <p>最强停留点是前 0-7 秒眼镜滑落动作，因为问题和结果同屏可见；29-44 秒的镜腿微距与“无需隐形眼镜”是第二个高相关节点。44-71 秒连续介绍款式与场景但缺少真实骑行和变色实测，可能出现第一次明显流失；71 秒后转入购买顾虑与服务政策，对高意向处方用户有价值，但对冷流量而言 111 秒总长和重复桌前机位会提高退出风险。382 天持续在投可作为样本存活信号，不等同于已知效果或留存数据。</p>
+              </div>
+            </div>
+          </section>
+        
+                    
+          <section class="tab-panel" data-tab-panel="remake">
+            <div class="action-grid">
+              <div class="action-card steal">
+                <span class="action-label">值得借</span>
+                <p>借鉴结构而非措辞：首屏先演示普通处方眼镜在运动动作中固定失败；随后用目标品的接触部位、重量分布或包覆结构近景逐项回应失败原因；再把“不想戴隐形眼镜”这一生活收益放在结构证明之后；最后只使用目标品牌真实存在、可核验的服务或风险逆转收口。</p>
+              </div>
+              <div class="action-card avoid">
+                <span class="action-label">不要照抄</span>
+                <p>不要照搬 SportRx 的品牌定位、验光师服务、退货政策或“免费标准单光处方”承诺；也不要用室内静态镜片冒充完整变色实测。111 秒桌前长口播缺少骑行 B-roll，若目标是冷流量应压缩重复的多款介绍，并把真实运动固定测试或光线变化证明前置。</p>
+              </div>
+              <div class="action-card recipe">
+                <span class="action-label">给视频制作的需求单</span>
+                <div class="brief-block"><div class="brief-section"><h5>拍摄目标</h5><p>让处方运动人群在前 3 秒认出“普通眼镜不适合运动”的自身问题，在 20 秒内看见至少两项针对固定与佩戴体验的可视化证据，并在结尾获得一个真实的风险逆转理由后点击了解目标品。</p></div><div class="brief-section"><h5>脚本要求</h5><ul class="mini-list"><li>0-3 秒用一个安全、可复拍的运动颠簸动作展示旧眼镜滑落，直接点出“处方视力”和“运动固定”之间的冲突，但不要复刻竞品原句。</li><li>用两个消费者能看懂的原因解释旧方案失效，例如重量集中与接触部位缺少固定；如无法证明重量，不使用绝对比较。</li><li>介绍目标品时按失败原因逐一回应，每项口播都必须有对应的结构特写或佩戴动作，不能只堆功能词。</li><li>将核心用户收益写成无需在普通眼镜、隐形眼镜或运动表现之间妥协；具体措辞需基于目标品真实适用性。</li><li>只选择一项经核验的场景功能做演示；如使用变色卖点，必须展示同一镜片在明确光线条件下的前后状态并说明测试条件。</li><li>结尾只保留一个真实服务、保证或购买利益与一个 CTA；发布前核验资格、限制和落地页一致性。</li></ul></div><div class="brief-section"><h5>分镜要求</h5><ul class="mini-list"><li>镜头 1（0-2 秒）：创作者正常佩戴旧眼镜正对镜头，屏幕只显示一个品类问题关键词。</li><li>镜头 2（2-4 秒）：用轻微、可控的低头或颠簸动作让旧眼镜滑落，定格失败结果，避免真实骑行中进行危险拍摄。</li><li>镜头 3（4-8 秒）：旧镜框侧面与鼻托微距，手指分别指出重量集中和固定接触点问题；不展示无法证实的量化数据。</li><li>镜头 4（8-12 秒）：目标品从画外进入，正面、侧面与镜腿各一个硬切，完成解决方案亮相。</li><li>镜头 5（12-17 秒）：目标品接触部位微距配合摇头、低头或头盔佩戴的固定测试，镜头全程保持安全。</li><li>镜头 6（17-22 秒）：同一人物上脸近景，口播目标品给处方运动用户带来的直接生活收益。</li><li>镜头 7（22-28 秒）：展示一项真实场景证明；若为变色，则拍同镜片、同构图的光照前后状态并标明条件。</li><li>镜头 8（28-35 秒）：人物回到正面机位，叠加经核验的服务或风险逆转信息，手持产品完成单一 CTA。</li></ul></div><div class="brief-section"><h5>素材要求</h5><ul class="mini-list"><li>一副能复现固定问题的普通处方眼镜，以及目标品成品至少一副。</li><li>目标品镜腿、鼻托、镜框包覆或其他固定结构的清晰微距素材。</li><li>同一创作者佩戴旧品与目标品的正面、侧面和动作对比素材。</li><li>安全室内颠簸测试环境，以及头盔等真实运动装备；不得在骑行中手持拍摄。</li><li>若使用变色卖点，准备可重复的光照条件、同曝光前后画面和可核验规格。</li><li>最终 CTA 对应的真实价格、服务、退换或处方资格信息及限制条款。</li></ul></div><div class="brief-section"><h5>剪辑要求</h5><ul class="mini-list"><li>成片控制在 28-35 秒、9:16；前 4 秒必须完成品类问题、滑落动作和失败结果，不用长铺垫。</li><li>平均每 2-4 秒完成一次有意义的主体刷新，在人物中近景、结构微距和上脸动作之间硬切。</li><li>全程逐句字幕，每屏只突出一个意思；字幕不要遮挡镜腿、鼻托、镜片状态或平台交互区。</li><li>结构卖点出现时同步对应微距，场景卖点出现时同步真实演示；静态佩戴画面不得剪成伪实验。</li><li>问题段与解决段可用同机位、同动作做前后呼应，但不要依靠夸张音效替代产品证据。</li><li>最终服务或优惠至少停留 2 秒，并同时显示限制条件；CTA 只保留一个动作。</li></ul></div></div>
+              </div>
+              <div class="action-card test">
+                <span class="action-label">下一步测试</span>
+                <p>首轮测试只改变 0-4 秒的证明方式：A 版用旧眼镜在轻微颠簸中滑落的失败演示，B 版用旧品与目标品同步摇头的并排固定对比；4 秒后保持同一结构特写、同一口播和同一 CTA，比较 3 秒留存、25% 播放率与落地页点击率。</p>
+              </div>
+            </div>
+          </section>
+        
+                  </div>
+                </div>
+              </div>
+            </section>
+            
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const cards = Array.from(document.querySelectorAll('.video-card'));
+    const panels = Array.from(document.querySelectorAll('.detail-workspace'));
+    const filterChips = Array.from(document.querySelectorAll('.filter-chip'));
+
+    function activatePanel(targetId) {
+      cards.forEach(card => card.classList.toggle('is-active', card.dataset.target === targetId));
+      panels.forEach(panel => panel.classList.toggle('is-active', panel.id === targetId));
+    }
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => activatePanel(card.dataset.target));
+    });
+
+    panels.forEach(panel => {
+      const tabs = Array.from(panel.querySelectorAll('.tab'));
+      const tabPanels = Array.from(panel.querySelectorAll('.tab-panel'));
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(x => x.classList.toggle('is-active', x === tab));
+          tabPanels.forEach(tp => tp.classList.toggle('is-active', tp.dataset.tabPanel === tab.dataset.tab));
+        });
+      });
+    });
+
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        filterChips.forEach(c => c.classList.toggle('is-active', c === chip));
+        const value = chip.dataset.filter;
+        cards.forEach(card => {
+          const visible = value === 'all' || card.dataset.priority === value || card.dataset.fit === value;
+          card.style.display = visible ? 'grid' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
